@@ -747,7 +747,7 @@ button {
   border-radius: 50%;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.24;
+  opacity: 0.17;
   transform: scale(0.48);
   transform-origin: center;
   transition: transform 0.62s var(--ease-out), opacity 0.45s var(--ease-out);
@@ -788,7 +788,7 @@ button {
 
 .pillar-card:hover::before,
 .pillar-card.is-active::before {
-  opacity: 1;
+  opacity: 0.7;
   transform: scale(2.05);
 }
 
