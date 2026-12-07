@@ -283,6 +283,7 @@ button {
 .hero {
   --hero-overlap: clamp(72px, 8vw, 108px);
   position: relative;
+  z-index: 2;
   background-color: var(--bg-white);
   display: flex;
   align-items: flex-end;
@@ -332,6 +333,14 @@ button {
 /* Open (box-free) editorial hero layout */
 .hero.is-open-layout {
   --hero-overlap: 0px;
+}
+
+.hero.is-open-layout .hero__stage {
+  overflow: visible;
+}
+
+.hero.is-open-layout .hero__canvas {
+  height: calc(100% + 56px);
 }
 
 .hero.is-open-layout .hero__content {

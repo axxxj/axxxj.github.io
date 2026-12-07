@@ -189,15 +189,15 @@
   }
 
   function resize() {
-    const rect = stage.getBoundingClientRect();
+    canvas.style.width = '';
+    canvas.style.height = '';
+    const rect = canvas.getBoundingClientRect();
     width = rect.width;
     height = rect.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (shapes.length === 0) {
