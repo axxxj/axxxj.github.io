@@ -318,6 +318,9 @@ button {
   display: inline-block;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.28s var(--ease-spring);
 }
 

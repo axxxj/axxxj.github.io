@@ -663,13 +663,31 @@
   }
 
   if (playfulTrigger) {
+    let lastTriggeredAt = 0;
+
     const triggerPlayful = () => {
+      const now = Date.now();
+      if (now - lastTriggeredAt < 300) return;
+      lastTriggeredAt = now;
+
       shuffleShapes();
       playfulTrigger.classList.add('is-popped');
       window.setTimeout(() => playfulTrigger.classList.remove('is-popped'), 220);
     };
 
-    playfulTrigger.addEventListener('click', triggerPlayful);
+    playfulTrigger.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerPlayful();
+      }
+    });
+
+    playfulTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerPlayful();
+    });
+
     playfulTrigger.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
