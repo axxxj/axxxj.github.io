@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -34,10 +34,9 @@
         id="debug-card-theme"
         class="debug-theme-toggle"
         type="button"
-        aria-pressed="true"
-        title="Temporary toggle to compare dark vs light hero card"
+        title="Temporary toggle to compare Open (box-free), Light card, and Dark card"
       >
-        Card: Dark
+        Hero: Open
       </button>
 
       <button
@@ -66,13 +65,13 @@
   </header>
 
   <!-- Interactive Playful Hero -->
-  <section id="top" class="hero" aria-label="Introduction">
+  <section id="top" class="hero is-open-layout" aria-label="Introduction">
     <div id="hero-stage" class="hero__stage" aria-hidden="true">
       <canvas id="hero-canvas" class="hero__canvas"></canvas>
     </div>
 
     <div class="container hero__content">
-      <div class="hero__card is-dark">
+      <div class="hero__card is-open">
         <div class="hero__eyebrow">
           <span class="hero__eyebrow-slash">//</span>
           <span>UX Design &amp; Leadership</span>
@@ -668,7 +667,7 @@
     </div>
   </footer>
 
-  <script src="scripts/playground.js?v=3" defer></script>
-  <script src="scripts/main.js?v=3" defer></script>
+  <script src="scripts/playground.js?v=8" defer></script>
+  <script src="scripts/main.js?v=8" defer></script>
 </body>
 </html>

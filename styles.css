@@ -329,6 +329,41 @@ button {
   transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, color 0.28s ease;
 }
 
+/* Open (box-free) editorial hero layout */
+.hero.is-open-layout {
+  --hero-overlap: 0px;
+}
+
+.hero.is-open-layout .hero__content {
+  padding-top: clamp(3.75rem, 7vw, 5.75rem);
+  padding-bottom: clamp(4rem, 7vw, 5.75rem);
+}
+
+.hero__card.is-open {
+  position: relative;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0.75rem 0;
+  max-width: 620px;
+}
+
+.hero__card.is-open::before {
+  content: '';
+  position: absolute;
+  inset: -2.25rem -2.75rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 42% 50%,
+    rgba(244, 241, 234, 0.82) 0%,
+    rgba(244, 241, 234, 0.45) 55%,
+    rgba(244, 241, 234, 0) 80%
+  );
+}
+
 /* Dark frosted hero card variant */
 .hero__card.is-dark {
   background: rgba(14, 16, 19, 0.75);
@@ -1366,9 +1401,18 @@ button {
     padding-top: 4.5rem;
   }
 
+  .hero.is-open-layout .hero__content {
+    padding-top: 4.5rem;
+    padding-bottom: 3.5rem;
+  }
+
   .hero__card {
     max-width: 100%;
     margin-inline: auto;
+  }
+
+  .hero__card.is-open {
+    max-width: 100%;
   }
 
   .playground-hud {
