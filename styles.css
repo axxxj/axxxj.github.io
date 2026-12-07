@@ -1297,22 +1297,22 @@ button {
     margin-inline: auto;
   }
 
+  .hero__actions {
+    padding-right: 3.5rem;
+  }
+
   .playground-hud {
-    left: clamp(1.25rem, 4vw, 2.5rem);
-    right: auto;
-    bottom: -3.25rem;
+    left: auto;
+    right: calc(clamp(1.25rem, 4vw, 2.5rem) + 1rem);
+    bottom: 1rem;
     top: auto;
-    align-items: flex-start;
+    align-items: flex-end;
     flex-direction: column;
   }
 
   .dial-popover {
-    transform-origin: bottom left;
+    transform-origin: bottom right;
     transform: translateY(8px) scale(0.96);
-  }
-
-  #approach {
-    padding-top: 4.75rem;
   }
 
   .pillars-grid,
