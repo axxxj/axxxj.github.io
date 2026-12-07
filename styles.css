@@ -239,8 +239,8 @@ button {
 .hero {
   position: relative;
   background-color: var(--bg-paper);
-  background-image: radial-gradient(rgba(29, 32, 37, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: url('images/pattern.png');
+  background-repeat: repeat;
   min-height: clamp(560px, 78vh, 760px);
   display: flex;
   align-items: center;
