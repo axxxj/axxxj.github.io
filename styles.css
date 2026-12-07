@@ -252,30 +252,6 @@ button {
   color: var(--ink-on-dark);
 }
 
-/* Temporary debug toggle for comparing hero card light/dark */
-.debug-theme-toggle {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.32rem 0.7rem;
-  border-radius: var(--radius-pill);
-  border: 1px dashed var(--border-strong);
-  background: var(--bg-dark);
-  color: var(--ink-on-dark);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.site-nav.is-scrolled .debug-theme-toggle {
-  border-color: rgba(244, 241, 234, 0.35);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.debug-theme-toggle[aria-pressed='false'] {
-  background: var(--bg-white);
-  border-color: var(--border-strong);
-  color: var(--ink-primary);
-}
-
 /* ==========================================================================
    Hero — Tactile Geometric Playground
    ========================================================================== */
@@ -327,110 +303,6 @@ button {
   padding: clamp(1.75rem, 4vw, 2.75rem);
   pointer-events: auto;
   box-shadow: 0 18px 48px rgba(29, 32, 37, 0.07), 0 2px 8px rgba(29, 32, 37, 0.03);
-  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, color 0.28s ease;
-}
-
-/* Open (box-free) editorial hero layout */
-.hero.is-open-layout {
-  --hero-overlap: 0px;
-}
-
-.hero.is-open-layout .hero__stage {
-  overflow: visible;
-}
-
-.hero.is-open-layout .hero__canvas {
-  bottom: auto;
-  height: calc(100% + 56px);
-}
-
-.hero.is-open-layout .hero__content {
-  padding-top: clamp(3.75rem, 7vw, 5.75rem);
-  padding-bottom: clamp(4rem, 7vw, 5.75rem);
-}
-
-.hero__card.is-open {
-  position: relative;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-color: transparent;
-  box-shadow: none;
-  padding: 0.75rem 0;
-  max-width: 620px;
-}
-
-.hero__card.is-open::before {
-  content: '';
-  position: absolute;
-  inset: -2.5rem -3rem;
-  z-index: -1;
-  pointer-events: none;
-  background: rgba(244, 241, 234, 0.42);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  -webkit-mask-image: radial-gradient(
-    ellipse 58% 58% at 45% 50%,
-    #000 35%,
-    rgba(0, 0, 0, 0.55) 65%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 58% 58% at 45% 50%,
-    #000 35%,
-    rgba(0, 0, 0, 0.55) 65%,
-    transparent 100%
-  );
-}
-
-/* Dark frosted hero card variant */
-.hero__card.is-dark {
-  background: rgba(14, 16, 19, 0.75);
-  backdrop-filter: blur(10px) saturate(200%);
-  -webkit-backdrop-filter: blur(10px) saturate(200%);
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 22px 54px rgba(15, 17, 21, 0.22), 0 2px 10px rgba(15, 17, 21, 0.1);
-}
-
-.hero__card.is-dark .hero__eyebrow {
-  color: rgba(244, 241, 234, 0.7);
-}
-
-.hero__card.is-dark .hero__title {
-  color: var(--ink-on-dark);
-}
-
-.hero__card.is-dark .hero__title-accent {
-  color: #ff6b6b;
-}
-
-.hero__card.is-dark .hero__lead {
-  color: #c2c8d2;
-}
-
-.hero__card.is-dark .hero__lead strong {
-  color: #ffffff;
-}
-
-.hero__card.is-dark .btn--primary {
-  background: var(--bg-white);
-  color: var(--ink-primary);
-}
-
-.hero__card.is-dark .btn--primary:hover {
-  background: var(--accent-coral);
-  color: var(--bg-white);
-}
-
-.hero__card.is-dark .btn--secondary {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink-on-dark);
-  border-color: rgba(244, 241, 234, 0.3);
-}
-
-.hero__card.is-dark .btn--secondary:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: var(--bg-white);
 }
 
 .hero__eyebrow {
@@ -1417,12 +1289,7 @@ button {
 
 @media (max-width: 960px) {
   .hero__content {
-    padding-top: 4.5rem;
-  }
-
-  .hero.is-open-layout .hero__content {
-    padding-top: 4.5rem;
-    padding-bottom: 3.5rem;
+    padding-top: clamp(1.75rem, 5vw, 2.5rem);
   }
 
   .hero__card {
@@ -1430,19 +1297,22 @@ button {
     margin-inline: auto;
   }
 
-  .hero__card.is-open {
-    max-width: 100%;
-  }
-
   .playground-hud {
-    top: 0.9rem;
-    bottom: auto;
-    flex-direction: column-reverse;
+    left: clamp(1.25rem, 4vw, 2.5rem);
+    right: auto;
+    bottom: -3.25rem;
+    top: auto;
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .dial-popover {
-    transform-origin: top right;
-    transform: translateY(-8px) scale(0.96);
+    transform-origin: bottom left;
+    transform: translateY(8px) scale(0.96);
+  }
+
+  #approach {
+    padding-top: 4.75rem;
   }
 
   .pillars-grid,
