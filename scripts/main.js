@@ -98,7 +98,18 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 6. Dynamic footer year
+  // 6. Temporary debug toggle for hero card dark/light comparison
+  const debugCardToggle = document.getElementById('debug-card-theme');
+  const heroCard = document.querySelector('.hero__card');
+  if (debugCardToggle && heroCard) {
+    debugCardToggle.addEventListener('click', () => {
+      const isDark = heroCard.classList.toggle('is-dark');
+      debugCardToggle.setAttribute('aria-pressed', String(isDark));
+      debugCardToggle.textContent = isDark ? 'Card: Dark' : 'Card: Light';
+    });
+  }
+
+  // 7. Dynamic footer year
   const yearEl = document.getElementById('footer-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
