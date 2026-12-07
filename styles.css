@@ -268,7 +268,8 @@ button {
   position: relative;
   z-index: 2;
   pointer-events: none;
-  padding: clamp(3rem, 6vw, 4.75rem) 0 0;
+  padding-top: clamp(3rem, 6vw, 4.75rem);
+  padding-bottom: 0;
 }
 
 .hero__card {
@@ -1252,6 +1253,26 @@ button {
    ========================================================================== */
 
 @media (max-width: 960px) {
+  .hero__content {
+    padding-top: 4.5rem;
+  }
+
+  .hero__card {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .playground-hud {
+    top: 0.9rem;
+    bottom: auto;
+    flex-direction: column-reverse;
+  }
+
+  .dial-popover {
+    transform-origin: top right;
+    transform: translateY(-8px) scale(0.96);
+  }
+
   .pillars-grid,
   .case-grid {
     grid-template-columns: 1fr;
