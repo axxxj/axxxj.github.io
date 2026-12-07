@@ -340,6 +340,7 @@ button {
 }
 
 .hero.is-open-layout .hero__canvas {
+  bottom: auto;
   height: calc(100% + 56px);
 }
 
