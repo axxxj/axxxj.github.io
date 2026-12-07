@@ -353,14 +353,23 @@ button {
 .hero__card.is-open::before {
   content: '';
   position: absolute;
-  inset: -2.25rem -2.75rem;
+  inset: -2.5rem -3rem;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at 42% 50%,
-    rgba(244, 241, 234, 0.82) 0%,
-    rgba(244, 241, 234, 0.45) 55%,
-    rgba(244, 241, 234, 0) 80%
+  background: rgba(244, 241, 234, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 58% at 45% 50%,
+    #000 35%,
+    rgba(0, 0, 0, 0.55) 65%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 58% 58% at 45% 50%,
+    #000 35%,
+    rgba(0, 0, 0, 0.55) 65%,
+    transparent 100%
   );
 }
 
