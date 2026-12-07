@@ -849,7 +849,7 @@ button {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 1.25rem 2rem;
-  align-items: start;
+  align-items: end;
 }
 
 .case-card__title {
@@ -891,6 +891,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  justify-self: end;
   padding: 0.7rem 1.2rem;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--border-strong);
