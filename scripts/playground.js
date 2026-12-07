@@ -11,6 +11,7 @@
   const stage = document.getElementById('hero-stage') || document.getElementById('top');
   const card = document.querySelector('.hero__card');
   const shuffleBtn = document.getElementById('playground-shuffle');
+  const playfulTrigger = document.getElementById('playful-trigger');
   const tuneBtn = document.getElementById('playground-tune');
   const dialPopover = document.getElementById('playground-dials');
   const resetBtn = document.getElementById('playground-reset');
@@ -630,22 +631,40 @@
     pointer.down = false;
   });
 
-  // Shuffle button
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener('click', () => {
-      const impulse = 4.5 + settings.excitement * 2.5;
-      for (const s of shapes) {
-        s.type = pick(SHAPE_TYPES);
-        s.color = pick(PALETTE);
-        s.vx = rand(-impulse, impulse);
-        s.vy = rand(-impulse, impulse);
-        s.vAngle = rand(-0.09, 0.09) * settings.excitement;
-        s.scale = 1.28;
-        if (!isReducedMotion) {
-          spawnSparks(s.x, s.y, s.color, 4);
-        }
+  // Shuffle action (shared by Shuffle button and "playful" Easter egg)
+  function shuffleShapes() {
+    const impulse = 4.5 + settings.excitement * 2.5;
+    for (const s of shapes) {
+      s.type = pick(SHAPE_TYPES);
+      s.color = pick(PALETTE);
+      s.vx = rand(-impulse, impulse);
+      s.vy = rand(-impulse, impulse);
+      s.vAngle = rand(-0.09, 0.09) * settings.excitement;
+      s.scale = 1.28;
+      if (!isReducedMotion) {
+        spawnSparks(s.x, s.y, s.color, 4);
       }
-      if (isReducedMotion) drawFrame();
+    }
+    if (isReducedMotion) drawFrame();
+  }
+
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener('click', shuffleShapes);
+  }
+
+  if (playfulTrigger) {
+    const triggerPlayful = () => {
+      shuffleShapes();
+      playfulTrigger.classList.add('is-popped');
+      window.setTimeout(() => playfulTrigger.classList.remove('is-popped'), 220);
+    };
+
+    playfulTrigger.addEventListener('click', triggerPlayful);
+    playfulTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerPlayful();
+      }
     });
   }
 
