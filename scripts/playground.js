@@ -641,8 +641,10 @@
         s.vy = rand(-impulse, impulse);
         s.vAngle = rand(-0.09, 0.09) * settings.excitement;
         s.scale = 1.28;
+        if (!isReducedMotion) {
+          spawnSparks(s.x, s.y, s.color, 4);
+        }
       }
-      spawnSparks(width * 0.72, height * 0.45, pick(PALETTE), 12);
       if (isReducedMotion) drawFrame();
     });
   }
