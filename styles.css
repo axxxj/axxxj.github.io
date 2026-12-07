@@ -365,51 +365,31 @@ button {
   gap: 0.65rem;
 }
 
-.playground-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+.playground-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.42rem 0.35rem 0.9rem;
-  font-size: 0.78rem;
-  font-weight: 500;
   color: var(--ink-secondary);
-  box-shadow: 0 6px 20px rgba(29, 32, 37, 0.06);
-}
-
-.playground-controls__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  border: none;
-  background: var(--bg-paper);
-  color: var(--ink-primary);
-  border-radius: var(--radius-pill);
-  padding: 0.32rem 0.75rem;
-  font-size: 0.76rem;
-  font-weight: 600;
-  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+  box-shadow: 0 6px 20px rgba(29, 32, 37, 0.08);
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.playground-controls__btn--icon {
-  padding: 0.36rem;
-  width: 28px;
-  height: 28px;
-}
-
-.playground-controls__btn:hover,
-.playground-controls__btn[aria-expanded='true'] {
+.playground-toggle:hover,
+.playground-toggle[aria-expanded='true'] {
   background: var(--ink-primary);
+  border-color: var(--ink-primary);
   color: var(--bg-white);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
-.playground-controls__btn:active {
+.playground-toggle:active {
   transform: scale(0.94);
 }
 
@@ -571,6 +551,38 @@ button {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--ink-muted);
+}
+
+.dial-popover__footer {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.dial-popover__shuffle {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border-radius: var(--radius-pill);
+  padding: 0.48rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+
+.dial-popover__shuffle:hover {
+  background: var(--ink-primary);
+  color: var(--bg-white);
+  transform: translateY(-1px);
+}
+
+.dial-popover__shuffle:active {
+  transform: scale(0.97);
 }
 
 /* ==========================================================================
@@ -1306,10 +1318,6 @@ button {
 
   .hero {
     min-height: 540px;
-  }
-
-  .playground-controls__hint {
-    display: none;
   }
 
   .credits-drawer__body {
