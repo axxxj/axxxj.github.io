@@ -58,6 +58,14 @@
     excitement: 1.0,
   };
 
+  // Mobile device tilt state (gentle gravity/drift from DeviceOrientationEvent)
+  const tilt = {
+    x: 0,
+    y: 0,
+    baseBeta: null,
+    active: false,
+  };
+
   const pointer = {
     x: -9999,
     y: -9999,
@@ -354,6 +362,14 @@
       s.driftPhase += s.driftSpeed * (0.55 + exc * 0.65);
       s.vx += Math.cos(s.driftPhase) * 0.013 * exc;
       s.vy += Math.sin(s.driftPhase * 0.9) * 0.013 * exc;
+
+      // Mobile tilt reaction (gentle directional drift scaled by excitement)
+      if (tilt.active) {
+        const tiltForce = 0.22 * (0.5 + exc * 0.55);
+        s.vx += tilt.x * tiltForce;
+        s.vy += tilt.y * tiltForce;
+        s.vAngle += tilt.x * 0.0025;
+      }
 
       // Pointer magnetic repulsion scaled by excitement
       if (pointer.active) {
@@ -871,6 +887,69 @@
       syncAllDialUIs();
     });
   }
+
+  // =========================================================================
+  // Mobile Device Orientation (tilt to drift shapes)
+  // Note: Requires HTTPS (e.g. GitHub Pages) on modern mobile browsers.
+  // =========================================================================
+
+  let orientationBound = false;
+
+  function handleDeviceOrientation(e) {
+    if (isReducedMotion || e.gamma === null || e.beta === null) return;
+
+    // Calibrate resting forward/back tilt on first reading so holding the phone normally feels neutral
+    if (tilt.baseBeta === null) {
+      tilt.baseBeta = clamp(e.beta, 10, 70);
+    }
+
+    const screenAngle = (window.screen && window.screen.orientation && window.screen.orientation.angle)
+      || window.orientation
+      || 0;
+
+    let rawX = clamp(e.gamma, -45, 45) / 45;
+    let rawY = clamp(e.beta - tilt.baseBeta, -45, 45) / 45;
+
+    if (screenAngle === 90) {
+      const tmp = rawX;
+      rawX = rawY;
+      rawY = -tmp;
+    } else if (screenAngle === -90 || screenAngle === 270) {
+      const tmp = rawX;
+      rawX = -rawY;
+      rawY = tmp;
+    }
+
+    // Smooth with a gentle low-pass filter
+    tilt.x += (rawX - tilt.x) * 0.14;
+    tilt.y += (rawY - tilt.y) * 0.14;
+    tilt.active = true;
+  }
+
+  function enableDeviceOrientation() {
+    if (orientationBound || typeof window.DeviceOrientationEvent === 'undefined') return;
+
+    if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
+      // iOS 13+ requires permission from a user gesture
+      const requestOnGesture = () => {
+        if (orientationBound) return;
+        window.DeviceOrientationEvent.requestPermission()
+          .then((state) => {
+            if (state === 'granted' && !orientationBound) {
+              orientationBound = true;
+              window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
+            }
+          })
+          .catch(() => {});
+      };
+      window.addEventListener('pointerdown', requestOnGesture, { once: true, passive: true });
+    } else {
+      orientationBound = true;
+      window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
+    }
+  }
+
+  enableDeviceOrientation();
 
   reducedMotionQuery.addEventListener('change', (e) => {
     isReducedMotion = e.matches;
