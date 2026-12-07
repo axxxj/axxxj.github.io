@@ -58,16 +58,21 @@
     });
   });
 
-  // 3b. Touch tap colour bleed toggle for Approach pillar cards
+  // 3b. Mobile scroll-focus colour bleed for Approach pillar cards (touch / no-hover devices)
   const pillarCards = document.querySelectorAll('.pillar-card');
-  pillarCards.forEach((card) => {
-    card.addEventListener('pointerup', (e) => {
-      if (e.pointerType !== 'touch') return;
-      const wasActive = card.classList.contains('is-active');
-      pillarCards.forEach((c) => c.classList.remove('is-active'));
-      if (!wasActive) card.classList.add('is-active');
-    });
-  });
+  const isTouchDevice = window.matchMedia('(hover: none)').matches;
+  if (isTouchDevice && 'IntersectionObserver' in window && pillarCards.length) {
+    const pillarObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-active', entry.isIntersecting);
+        });
+      },
+      { rootMargin: '-22% 0px -28% 0px', threshold: 0.2 }
+    );
+
+    pillarCards.forEach((card) => pillarObserver.observe(card));
+  }
 
   // 4. Active nav link tracking on scroll
   const sections = document.querySelectorAll('main section[id]');
