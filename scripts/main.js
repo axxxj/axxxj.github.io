@@ -58,6 +58,17 @@
     });
   });
 
+  // 3b. Touch tap colour bleed toggle for Approach pillar cards
+  const pillarCards = document.querySelectorAll('.pillar-card');
+  pillarCards.forEach((card) => {
+    card.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'touch') return;
+      const wasActive = card.classList.contains('is-active');
+      pillarCards.forEach((c) => c.classList.remove('is-active'));
+      if (!wasActive) card.classList.add('is-active');
+    });
+  });
+
   // 4. Active nav link tracking on scroll
   const sections = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window && sections.length && navAnchors.length) {
