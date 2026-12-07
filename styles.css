@@ -532,6 +532,10 @@ button {
   box-shadow: 0 3px 8px rgba(29, 32, 37, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   position: relative;
   transform: rotate(0deg);
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.2s ease;
+}
+
+.dial-knob.is-dragging .dial-cap {
   transition: box-shadow 0.2s ease;
 }
 

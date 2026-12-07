@@ -633,6 +633,16 @@
 
   // Shuffle action (shared by Shuffle button and "playful" Easter egg)
   function shuffleShapes() {
+    // Randomize dial settings within sensible playful bounds
+    const newAmount = Math.round(rand(10, 32));
+    const newSize = Math.round(rand(0.7, 1.45) / 0.05) * 0.05;
+    const newExcitement = Math.round(rand(0.4, 2.0) / 0.1) * 0.1;
+
+    syncShapeCount(newAmount, false);
+    applyShapeSize(Number(newSize.toFixed(2)));
+    applyExcitement(Number(newExcitement.toFixed(2)));
+    syncAllDialUIs();
+
     const impulse = 4.5 + settings.excitement * 2.5;
     for (const s of shapes) {
       s.type = pick(SHAPE_TYPES);
