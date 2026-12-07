@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -211,9 +211,11 @@
     <!-- Section 1: Approach to UX -->
     <section id="approach" class="section section--white">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">approach</div>
-          <h2 class="section-title">How I approach UX</h2>
+        <div class="section-header section-header--split reveal">
+          <div>
+            <div class="section-kicker">approach</div>
+            <h2 class="section-title">How I approach UX</h2>
+          </div>
           <p class="section-subtitle">
             Great UX is equal parts player empathy, resilient systems, and empowering the people
             building the product. Here is how those three pillars come together in my work.
@@ -299,9 +301,11 @@
     <!-- Section 2: High-Level Case Studies (Progressive Disclosure) -->
     <section id="case-studies" class="section section--paper">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">case studies</div>
-          <h2 class="section-title">Selected leadership themes</h2>
+        <div class="section-header section-header--split reveal">
+          <div>
+            <div class="section-kicker">case studies</div>
+            <h2 class="section-title">Selected leadership themes</h2>
+          </div>
           <p class="section-subtitle">
             A high-level TL;DR of the problems I've led across live-service and pre-production.
             Expand any card to dig into the approach and impact.
@@ -520,111 +524,115 @@
 
     <!-- Section 3: The Journey -->
     <section id="journey" class="section section--white">
-      <div class="container container--narrow">
-        <div class="section-header reveal">
-          <div class="section-kicker">the journey</div>
-          <h2 class="section-title">From pixels &amp; code to UX leadership</h2>
-          <p class="section-subtitle">
-            My path wasn't a straight line into UX—and that's my superpower. Starting in game art
-            and hands-on app development taught me how visual craft, engineering constraints, and
-            playful human behaviour fit together.
-          </p>
-        </div>
+      <div class="container">
+        <div class="journey-layout">
+          <aside class="journey-aside reveal">
+            <div class="section-header">
+              <div class="section-kicker">the journey</div>
+              <h2 class="section-title">From pixels &amp; code to UX leadership</h2>
+              <p class="section-subtitle">
+                My path wasn't a straight line into UX—and that's my superpower. Starting in game art
+                and hands-on app development taught me how visual craft, engineering constraints, and
+                playful human behaviour fit together.
+              </p>
+            </div>
 
-        <div class="journey-list">
-          <article class="journey-step journey-step--1 reveal">
-            <span class="journey-step__node" aria-hidden="true"></span>
-            <div class="journey-step__header">
-              <h3 class="journey-step__title">1. Console Games Art</h3>
-              <span class="journey-step__org">Rare Ltd · 6 years</span>
-            </div>
-            <p class="journey-step__desc">
-              Cut my teeth in 3D/2D game art and UI foundations on iconic, playful console titles
-              including <em>Viva Piñata</em> (BAFTA nominated), <em>Banjo-Kazooie: Nuts &amp; Bolts</em>,
-              and <em>Kinect Sports</em> (BAFTA Family Award winner).
-            </p>
-            <p class="journey-step__takeaway">
-              <span>What it gave me</span>
-              A deep respect for visual storytelling, tactile delight, and shipping joyful worlds at AAA quality.
-            </p>
-          </article>
+            <!-- Optional Progressive Disclosure: Selected Credits & Recognition -->
+            <details class="credits-drawer">
+              <summary>Selected Awards &amp; Shipped Credits</summary>
+              <div class="credits-drawer__body">
+                <div>
+                  <h4>Recognition</h4>
+                  <ul>
+                    <li><strong>BAFTA Family Award (2011)</strong> — <em>Kinect Sports</em></li>
+                    <li><strong>BAFTA Nomination (2007)</strong> — <em>Viva Piñata</em></li>
+                    <li><strong>FutureBook, Booktrust, Waterstones &amp; UKLA Awards</strong> — Nosy Crow interactive family apps</li>
+                    <li><strong>First Class BA (Hons)</strong> — Creative Visualisation</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Selected Shipped Titles</h4>
+                  <ul>
+                    <li><em>Sea of Thieves</em> (Xbox, PC &amp; PlayStation)</li>
+                    <li><em>Kinect Sports</em>, <em>Banjo-Kazooie: Nuts &amp; Bolts</em>, <em>Viva Piñata</em></li>
+                    <li>19+ Nosy Crow children's apps (<em>Fairytale Play Theatre</em>, <em>My Brother is a Superhero</em>, <em>Don't Wake Up Tiger!</em>, and more)</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </aside>
 
-          <article class="journey-step journey-step--2 reveal">
-            <span class="journey-step__node" aria-hidden="true"></span>
-            <div class="journey-step__header">
-              <h3 class="journey-step__title">2. Playful Apps — Art, Tech &amp; Design</h3>
-              <span class="journey-step__org">Nosy Crow · 6 years</span>
-            </div>
-            <p class="journey-step__desc">
-              Joined a small, agile team creating 19+ award-winning interactive children's apps
-              (<em>Fairytale Play Theatre</em>, <em>My Brother is a Superhero</em>,
-              <em>Don't Wake Up Tiger!</em>)—wearing UI/UX, technical art, and C#/Unity programming
-              hats end-to-end.
-            </p>
-            <p class="journey-step__takeaway">
-              <span>What it gave me</span>
-              When your audience is young children and families, clarity isn't optional. I learned to design effortless, joyful interactions and speak fluently with engineers.
-            </p>
-          </article>
+          <div class="journey-list">
+            <article class="journey-step journey-step--1 reveal">
+              <span class="journey-step__node" aria-hidden="true"></span>
+              <div class="journey-step__header">
+                <h3 class="journey-step__title">1. Console Games Art</h3>
+                <span class="journey-step__org">Rare Ltd · 6 years</span>
+              </div>
+              <p class="journey-step__desc">
+                Cut my teeth in 3D/2D game art and UI foundations on iconic, playful console titles
+                including <em>Viva Piñata</em> (BAFTA nominated), <em>Banjo-Kazooie: Nuts &amp; Bolts</em>,
+                and <em>Kinect Sports</em> (BAFTA Family Award winner).
+              </p>
+              <p class="journey-step__takeaway">
+                <span>What it gave me</span>
+                A deep respect for visual storytelling, tactile delight, and shipping joyful worlds at AAA quality.
+              </p>
+            </article>
 
-          <article class="journey-step journey-step--3 reveal">
-            <span class="journey-step__node" aria-hidden="true"></span>
-            <div class="journey-step__header">
-              <h3 class="journey-step__title">3. Live-Service UX/UI &amp; Systems</h3>
-              <span class="journey-step__org">Rare Ltd · Sea of Thieves</span>
-            </div>
-            <p class="journey-step__desc">
-              Returned to Rare to lead core UI/UX on <em>Sea of Thieves</em>—migrating the team to
-              Figma, building the studio's design system, automating manual pipelines, and driving
-              major live-service systems from Front-End redesigns to Seasons and Accessibility.
-            </p>
-            <p class="journey-step__takeaway">
-              <span>What it gave me</span>
-              Systems thinking at live-service scale—designing workflows and tools that empower entire cross-discipline teams.
-            </p>
-          </article>
+            <article class="journey-step journey-step--2 reveal">
+              <span class="journey-step__node" aria-hidden="true"></span>
+              <div class="journey-step__header">
+                <h3 class="journey-step__title">2. Playful Apps — Art, Tech &amp; Design</h3>
+                <span class="journey-step__org">Nosy Crow · 6 years</span>
+              </div>
+              <p class="journey-step__desc">
+                Joined a small, agile team creating 19+ award-winning interactive children's apps
+                (<em>Fairytale Play Theatre</em>, <em>My Brother is a Superhero</em>,
+                <em>Don't Wake Up Tiger!</em>)—wearing UI/UX, technical art, and C#/Unity programming
+                hats end-to-end.
+              </p>
+              <p class="journey-step__takeaway">
+                <span>What it gave me</span>
+                When your audience is young children and families, clarity isn't optional. I learned to design effortless, joyful interactions and speak fluently with engineers.
+              </p>
+            </article>
 
-          <article class="journey-step journey-step--4 reveal">
-            <span class="journey-step__node" aria-hidden="true"></span>
-            <div class="journey-step__header">
-              <h3 class="journey-step__title">4. UX Design Leadership &amp; Direction</h3>
-              <span class="journey-step__org">Rare Ltd · Multi-Title</span>
-            </div>
-            <p class="journey-step__desc">
-              Expanded from single-title execution to operating on a 6–12 month strategic horizon
-              across both live-service and early pre-production—mentoring designers, embedding
-              external co-dev partners, and aligning UX strategy directly with studio leadership.
-            </p>
-            <p class="journey-step__takeaway">
-              <span>What it gave me</span>
-              Multiplying impact through people, calm cross-discipline alignment, and keeping player joy at the heart of big strategic bets.
-            </p>
-          </article>
-        </div>
+            <article class="journey-step journey-step--3 reveal">
+              <span class="journey-step__node" aria-hidden="true"></span>
+              <div class="journey-step__header">
+                <h3 class="journey-step__title">3. Live-Service UX/UI &amp; Systems</h3>
+                <span class="journey-step__org">Rare Ltd · Sea of Thieves</span>
+              </div>
+              <p class="journey-step__desc">
+                Returned to Rare to lead core UI/UX on <em>Sea of Thieves</em>—migrating the team to
+                Figma, building the studio's design system, automating manual pipelines, and driving
+                major live-service systems from Front-End redesigns to Seasons and Accessibility.
+              </p>
+              <p class="journey-step__takeaway">
+                <span>What it gave me</span>
+                Systems thinking at live-service scale—designing workflows and tools that empower entire cross-discipline teams.
+              </p>
+            </article>
 
-        <!-- Optional Progressive Disclosure: Selected Credits & Recognition -->
-        <details class="credits-drawer reveal">
-          <summary>Selected Awards &amp; Shipped Credits</summary>
-          <div class="credits-drawer__body">
-            <div>
-              <h4>Recognition</h4>
-              <ul>
-                <li><strong>BAFTA Family Award (2011)</strong> — <em>Kinect Sports</em></li>
-                <li><strong>BAFTA Nomination (2007)</strong> — <em>Viva Piñata</em></li>
-                <li><strong>FutureBook, Booktrust, Waterstones &amp; UKLA Awards</strong> — Nosy Crow interactive family apps</li>
-                <li><strong>First Class BA (Hons)</strong> — Creative Visualisation</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Selected Shipped Titles</h4>
-              <ul>
-                <li><em>Sea of Thieves</em> (Xbox, PC &amp; PlayStation)</li>
-                <li><em>Kinect Sports</em>, <em>Banjo-Kazooie: Nuts &amp; Bolts</em>, <em>Viva Piñata</em></li>
-                <li>19+ Nosy Crow children's apps (<em>Fairytale Play Theatre</em>, <em>My Brother is a Superhero</em>, <em>Don't Wake Up Tiger!</em>, and more)</li>
-              </ul>
-            </div>
+            <article class="journey-step journey-step--4 reveal">
+              <span class="journey-step__node" aria-hidden="true"></span>
+              <div class="journey-step__header">
+                <h3 class="journey-step__title">4. UX Design Leadership &amp; Direction</h3>
+                <span class="journey-step__org">Rare Ltd · Multi-Title</span>
+              </div>
+              <p class="journey-step__desc">
+                Expanded from single-title execution to operating on a 6–12 month strategic horizon
+                across both live-service and early pre-production—mentoring designers, embedding
+                external co-dev partners, and aligning UX strategy directly with studio leadership.
+              </p>
+              <p class="journey-step__takeaway">
+                <span>What it gave me</span>
+                Multiplying impact through people, calm cross-discipline alignment, and keeping player joy at the heart of big strategic bets.
+              </p>
+            </article>
           </div>
-        </details>
+        </div>
       </div>
     </section>
 

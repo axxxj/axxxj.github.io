@@ -41,7 +41,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Layout */
-  --container-max: 1120px;
+  --container-max: 1320px;
   --container-narrow: 860px;
   --section-py: clamp(4.5rem, 8vw, 7rem);
   --radius-sm: 10px;
@@ -680,6 +680,23 @@ button {
   margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
 }
 
+.section-header--split {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+.section-header--split .section-title {
+  margin-bottom: 0;
+}
+
+.section-header--split .section-subtitle {
+  max-width: 54ch;
+  justify-self: end;
+}
+
 .section-kicker {
   display: inline-flex;
   align-items: center;
@@ -1057,6 +1074,22 @@ button {
    The Journey — Career Arc
    ========================================================================== */
 
+.journey-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.journey-aside {
+  position: sticky;
+  top: 6.25rem;
+}
+
+.journey-aside .section-header {
+  margin-bottom: 1.75rem;
+}
+
 .journey-list {
   position: relative;
   display: flex;
@@ -1202,8 +1235,8 @@ button {
   border-top: 1px solid var(--border-light);
   padding-top: 1.25rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
   font-size: 0.92rem;
   color: var(--ink-secondary);
 }
@@ -1361,6 +1394,24 @@ button {
   .dial-popover {
     transform-origin: bottom right;
     transform: translateY(8px) scale(0.96);
+  }
+
+  .section-header--split {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .section-header--split .section-subtitle {
+    justify-self: start;
+  }
+
+  .journey-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .journey-aside {
+    position: static;
   }
 
   .pillars-grid,
