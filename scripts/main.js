@@ -12,10 +12,13 @@
   const navLinks = document.querySelector('.nav-links');
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
-  // 1. Sticky nav appearance
+  // 1. Sticky nav appearance & clear active highlight near top
   function onScroll() {
     if (!nav) return;
     nav.classList.toggle('is-scrolled', window.scrollY > 24);
+    if (window.scrollY < 180) {
+      navAnchors.forEach((a) => a.classList.remove('is-active'));
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
