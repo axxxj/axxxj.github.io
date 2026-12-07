@@ -963,6 +963,13 @@
   });
 
   window.addEventListener('resize', resize);
+  if ('ResizeObserver' in window) {
+    const stageResizeObserver = new ResizeObserver(() => resize());
+    stageResizeObserver.observe(stage);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(resize);
+  }
   resize();
   syncAllDialUIs();
 
