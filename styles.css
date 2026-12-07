@@ -1207,45 +1207,45 @@ button {
 
 /* Expandable Credits & Recognition */
 .credits-drawer {
-  margin-top: 2.25rem;
-  background: var(--bg-paper);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-strong);
 }
 
 .credits-drawer summary {
   list-style: none;
-  padding: 1.15rem 1.5rem;
-  font-weight: 600;
-  font-size: 0.96rem;
+  padding: 1.05rem 0;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--ink-secondary);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   cursor: pointer;
   user-select: none;
+  transition: color 0.2s ease;
+}
+
+.credits-drawer summary:hover {
+  color: var(--ink-primary);
 }
 
 .credits-drawer summary::-webkit-details-marker {
   display: none;
 }
 
-.credits-drawer summary::after {
-  content: '+';
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
+.credits-drawer__chevron {
   color: var(--accent-coral);
-  transition: transform 0.25s ease;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--ease-out);
 }
 
-.credits-drawer[open] summary::after {
-  content: '−';
+.credits-drawer[open] .credits-drawer__chevron {
+  transform: rotate(180deg);
 }
 
 .credits-drawer__body {
-  padding: 0 1.5rem 1.5rem;
-  border-top: 1px solid var(--border-light);
-  padding-top: 1.25rem;
+  padding: 0.25rem 0 0.75rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
