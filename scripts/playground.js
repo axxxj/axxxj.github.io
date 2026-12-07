@@ -8,14 +8,14 @@
 
 (function initPlayground() {
   const canvas = document.getElementById('hero-canvas');
-  const hero = document.getElementById('top');
+  const stage = document.getElementById('hero-stage') || document.getElementById('top');
   const card = document.querySelector('.hero__card');
   const shuffleBtn = document.getElementById('playground-shuffle');
   const tuneBtn = document.getElementById('playground-tune');
   const dialPopover = document.getElementById('playground-dials');
   const resetBtn = document.getElementById('playground-reset');
 
-  if (!canvas || !hero) return;
+  if (!canvas || !stage) return;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -86,15 +86,15 @@
 
   function getCardRect() {
     if (!card) return null;
-    const heroRect = hero.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
     const r = card.getBoundingClientRect();
     return {
-      left: r.left - heroRect.left,
-      right: r.right - heroRect.left,
-      top: r.top - heroRect.top,
-      bottom: r.bottom - heroRect.top,
-      cx: r.left - heroRect.left + r.width / 2,
-      cy: r.top - heroRect.top + r.height / 2,
+      left: r.left - stageRect.left,
+      right: r.right - stageRect.left,
+      top: r.top - stageRect.top,
+      bottom: r.bottom - stageRect.top,
+      cx: r.left - stageRect.left + r.width / 2,
+      cy: r.top - stageRect.top + r.height / 2,
     };
   }
 
@@ -188,7 +188,7 @@
   }
 
   function resize() {
-    const rect = hero.getBoundingClientRect();
+    const rect = stage.getBoundingClientRect();
     width = rect.width;
     height = rect.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -555,8 +555,8 @@
     spawnSparks(s.x, s.y, s.color, 9);
   }
 
-  // Pointer Events on Hero
-  hero.addEventListener('pointermove', (e) => {
+  // Pointer Events on Stage
+  stage.addEventListener('pointermove', (e) => {
     const pos = getPointerPos(e);
     pointer.vx = pos.x - pointer.x;
     pointer.vy = pos.y - pointer.y;
@@ -574,7 +574,7 @@
     }
   });
 
-  hero.addEventListener('pointerleave', () => {
+  stage.addEventListener('pointerleave', () => {
     pointer.active = false;
     pointer.down = false;
     pointer.draggedShape = null;
