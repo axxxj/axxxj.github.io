@@ -98,28 +98,7 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 6. Temporary debug toggle to compare Open (box-free), Light card, and Dark card
-  const debugCardToggle = document.getElementById('debug-card-theme');
-  const heroSection = document.getElementById('top');
-  const heroCard = document.querySelector('.hero__card');
-  if (debugCardToggle && heroSection && heroCard) {
-    const modes = ['open', 'light', 'dark'];
-    const labels = { open: 'Hero: Open', light: 'Hero: Light', dark: 'Hero: Dark' };
-    let modeIdx = 0;
-
-    debugCardToggle.addEventListener('click', () => {
-      modeIdx = (modeIdx + 1) % modes.length;
-      const mode = modes[modeIdx];
-
-      heroSection.classList.toggle('is-open-layout', mode === 'open');
-      heroCard.classList.toggle('is-open', mode === 'open');
-      heroCard.classList.toggle('is-dark', mode === 'dark');
-      debugCardToggle.textContent = labels[mode];
-      window.dispatchEvent(new Event('resize'));
-    });
-  }
-
-  // 7. Dynamic footer year
+  // 6. Dynamic footer year
   const yearEl = document.getElementById('footer-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
