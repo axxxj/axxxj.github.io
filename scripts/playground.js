@@ -132,7 +132,7 @@
       vAngle: rand(-0.008, 0.008),
       type,
       color,
-      strokeWidth: rand(3, 4.1),
+      strokeWidth: rand(4.5, 6.15),
       filled: Math.random() < 0.18,
       driftPhase: rand(0, Math.PI * 2),
       driftSpeed: rand(0.006, 0.014),
