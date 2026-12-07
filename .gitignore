@@ -1,6 +1,7 @@
-# Keep private reference materials & local planning docs out of git / GitHub Pages
+# Keep private reference materials & local planning/agent docs out of git / GitHub Pages
 Raw-Info/
 PLAN.md
+AGENTS.md
 
 # OS / Editor clutter
 .DS_Store
