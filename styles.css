@@ -353,20 +353,28 @@ button {
   border-radius: 50%;
 }
 
-/* Interactive playground HUD pill */
-.playground-controls {
+/* Interactive playground HUD pill & collapsible dials */
+.playground-hud {
   position: absolute;
   right: clamp(1rem, 3vw, 2rem);
   bottom: clamp(1rem, 2.5vw, 1.5rem);
-  z-index: 3;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.playground-controls {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-pill);
-  padding: 0.35rem 0.45rem 0.35rem 0.9rem;
+  padding: 0.35rem 0.42rem 0.35rem 0.9rem;
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -376,6 +384,7 @@ button {
 .playground-controls__btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   border: none;
   background: var(--bg-paper);
@@ -387,14 +396,181 @@ button {
   transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
 }
 
-.playground-controls__btn:hover {
+.playground-controls__btn--icon {
+  padding: 0.36rem;
+  width: 28px;
+  height: 28px;
+}
+
+.playground-controls__btn:hover,
+.playground-controls__btn[aria-expanded='true'] {
   background: var(--ink-primary);
   color: var(--bg-white);
   transform: translateY(-1px);
 }
 
 .playground-controls__btn:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
+}
+
+/* Collapsible Dial Popover */
+.dial-popover {
+  width: 264px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: 0.85rem 1rem 0.95rem;
+  box-shadow: 0 14px 36px rgba(29, 32, 37, 0.12);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transform-origin: bottom right;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.22s var(--ease-out), transform 0.26s var(--ease-spring), visibility 0.22s ease;
+}
+
+.dial-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.dial-popover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.dial-popover__title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.dial-popover__reset {
+  border: none;
+  background: none;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.dial-popover__reset:hover {
+  color: var(--accent-coral);
+  background: var(--accent-coral-soft);
+}
+
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.dial-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  user-select: none;
+}
+
+.dial-knob {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: 50%;
+}
+
+.dial-knob:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+.dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(135deg);
+}
+
+.dial-track,
+.dial-fill {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.dial-track {
+  stroke: rgba(29, 32, 37, 0.1);
+  stroke-dasharray: 122.52 163.36; /* 270deg of 2*pi*26 */
+}
+
+.dial-fill {
+  stroke: var(--accent-coral);
+  stroke-dasharray: 0 163.36;
+  transition: stroke-dasharray 0.06s linear;
+}
+
+.dial-knob--coral .dial-fill { stroke: var(--accent-coral); }
+.dial-knob--emerald .dial-fill { stroke: var(--accent-emerald); }
+.dial-knob--cobalt .dial-fill { stroke: var(--accent-cobalt); }
+
+.dial-cap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #ece8df);
+  border: 1px solid rgba(29, 32, 37, 0.14);
+  box-shadow: 0 3px 8px rgba(29, 32, 37, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  position: relative;
+  transform: rotate(0deg);
+  transition: box-shadow 0.2s ease;
+}
+
+.dial-knob:hover .dial-cap,
+.dial-knob.is-dragging .dial-cap {
+  box-shadow: 0 4px 12px rgba(29, 32, 37, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.dial-needle {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 3px;
+  height: 9px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--ink-primary);
+}
+
+.dial-knob--coral .dial-needle { background: var(--accent-coral); }
+.dial-knob--emerald .dial-needle { background: #059669; }
+.dial-knob--cobalt .dial-needle { background: #2563eb; }
+
+.dial-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-top: 0.1rem;
+}
+
+.dial-value {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================

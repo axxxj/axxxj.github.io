@@ -2,7 +2,8 @@
  * Tactile Geometric Playground — Hero Header
  * Evolved from ajames.co.uk's colourful floating geometric shapes.
  * Supports: gentle float, pointer repulsion, click-to-morph + sparks,
- * drag-and-flick with soft elastic collisions, and prefers-reduced-motion.
+ * drag-and-flick with soft elastic collisions, collapsible rotary dials
+ * (Amount, Size, Excitement), and prefers-reduced-motion.
  */
 
 (function initPlayground() {
@@ -10,6 +11,9 @@
   const hero = document.getElementById('top');
   const card = document.querySelector('.hero__card');
   const shuffleBtn = document.getElementById('playground-shuffle');
+  const tuneBtn = document.getElementById('playground-tune');
+  const dialPopover = document.getElementById('playground-dials');
+  const resetBtn = document.getElementById('playground-reset');
 
   if (!canvas || !hero) return;
 
@@ -46,6 +50,13 @@
   let sparks = [];
   let rafId = null;
 
+  // Live playground settings controlled by the rotary dials
+  const settings = {
+    amount: 22,
+    size: 1.0,
+    excitement: 1.0,
+  };
+
   const pointer = {
     x: -9999,
     y: -9999,
@@ -69,6 +80,10 @@
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
+  function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
+  }
+
   function getCardRect() {
     if (!card) return null;
     const heroRect = hero.getBoundingClientRect();
@@ -83,56 +98,93 @@
     };
   }
 
-  function createShape(index, total) {
+  function createShape(index, popIn = false) {
     const type = SHAPE_TYPES[index % SHAPE_TYPES.length];
     const color = PALETTE[index % PALETTE.length];
-    const radius = rand(18, 34);
+    const baseRadius = rand(18, 33);
+    const radius = baseRadius * settings.size;
     const cardRect = getCardRect();
 
-    // Distribute shapes nicely across the hero, preferring open space around the card
     let x = rand(radius + 20, Math.max(radius + 40, width - radius - 20));
     let y = rand(radius + 20, Math.max(radius + 40, height - radius - 20));
 
     if (cardRect && width > 780) {
-      // Bias ~70% of shapes to the right & outer edges on desktop so they frame the card beautifully
       if (index % 3 !== 0) {
         x = rand(Math.min(cardRect.right + 20, width * 0.58), Math.max(width - radius - 24, width * 0.65));
-      } else {
-        // Place along top/bottom/left margins
-        const edge = index % 2;
-        if (edge === 0) {
-          x = rand(radius + 20, width - radius - 20);
-          y = Math.random() < 0.5 ? rand(radius + 12, Math.max(radius + 20, cardRect.top - 10)) : rand(Math.min(height - radius - 12, cardRect.bottom + 10), height - radius - 12);
-        }
+      } else if (index % 2 === 0) {
+        x = rand(radius + 20, width - radius - 20);
+        y = Math.random() < 0.5
+          ? rand(radius + 12, Math.max(radius + 20, cardRect.top - 10))
+          : rand(Math.min(height - radius - 12, cardRect.bottom + 10), height - radius - 12);
       }
     }
 
     return {
       x,
       y,
-      vx: rand(-0.45, 0.45),
-      vy: rand(-0.45, 0.45),
+      vx: rand(-0.45, 0.45) * settings.excitement,
+      vy: rand(-0.45, 0.45) * settings.excitement,
+      baseRadius,
       radius,
-      baseRadius: radius,
-      scale: 1,
-      scaleVel: 0,
+      scale: popIn ? 0.25 : 1,
+      scaleVel: popIn ? 0.14 : 0,
       angle: rand(0, Math.PI * 2),
       vAngle: rand(-0.008, 0.008),
       type,
       color,
-      strokeWidth: rand(3, 4.2),
+      strokeWidth: rand(3, 4.1),
       filled: Math.random() < 0.18,
       driftPhase: rand(0, Math.PI * 2),
       driftSpeed: rand(0.006, 0.014),
     };
   }
 
-  function initShapes() {
-    const count = width < 640 ? 12 : width < 1024 ? 17 : 22;
-    shapes = [];
-    for (let i = 0; i < count; i++) {
-      shapes.push(createShape(i, count));
+  function syncShapeCount(targetCount, animateNew = true) {
+    const clamped = Math.round(clamp(targetCount, 6, 36));
+    settings.amount = clamped;
+
+    while (shapes.length < clamped) {
+      const s = createShape(shapes.length, animateNew);
+      shapes.push(s);
+      if (animateNew && !isReducedMotion) {
+        spawnSparks(s.x, s.y, s.color, 4);
+      }
     }
+
+    while (shapes.length > clamped) {
+      const removed = shapes.pop();
+      if (removed && pointer.draggedShape === removed) {
+        pointer.draggedShape = null;
+      }
+    }
+
+    if (isReducedMotion) drawFrame();
+  }
+
+  function applyShapeSize(scaleMultiplier) {
+    settings.size = clamp(scaleMultiplier, 0.6, 1.6);
+    for (const s of shapes) {
+      s.radius = s.baseRadius * settings.size;
+    }
+    if (isReducedMotion) drawFrame();
+  }
+
+  function applyExcitement(level) {
+    const prev = settings.excitement;
+    settings.excitement = clamp(level, 0.2, 2.2);
+    // Give shapes a playful little jolt when turning excitement up
+    if (settings.excitement > prev && !isReducedMotion) {
+      const kick = (settings.excitement - prev) * 2.2;
+      for (const s of shapes) {
+        s.vx += rand(-kick, kick);
+        s.vy += rand(-kick, kick);
+        s.vAngle += rand(-0.025, 0.025) * kick;
+      }
+    }
+  }
+
+  function defaultAmountForViewport() {
+    return width < 640 ? 12 : width < 1024 ? 17 : 22;
   }
 
   function resize() {
@@ -148,12 +200,14 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (shapes.length === 0) {
-      initShapes();
+      const initialCount = defaultAmountForViewport();
+      settings.amount = initialCount;
+      syncShapeCount(initialCount, false);
+      syncAllDialUIs();
     } else {
-      // Keep shapes inside new bounds
       for (const s of shapes) {
-        s.x = Math.min(Math.max(s.radius + 10, s.x), width - s.radius - 10);
-        s.y = Math.min(Math.max(s.radius + 10, s.y), height - s.radius - 10);
+        s.x = clamp(s.x, s.radius + 10, Math.max(s.radius + 10, width - s.radius - 10));
+        s.y = clamp(s.y, s.radius + 10, Math.max(s.radius + 10, height - s.radius - 10));
       }
     }
 
@@ -163,18 +217,19 @@
   }
 
   function spawnSparks(x, y, color, count = 8) {
-    for (let i = 0; i < count; i++) {
-      const a = (Math.PI * 2 * i) / count + rand(-0.25, 0.25);
-      const speed = rand(2.2, 5.2);
+    const boosted = Math.max(3, Math.round(count * (0.65 + settings.excitement * 0.45)));
+    for (let i = 0; i < boosted; i++) {
+      const a = (Math.PI * 2 * i) / boosted + rand(-0.25, 0.25);
+      const speed = rand(2.0, 4.8) * (0.6 + settings.excitement * 0.5);
       sparks.push({
         x,
         y,
         vx: Math.cos(a) * speed,
         vy: Math.sin(a) * speed,
-        size: rand(3.5, 6.5),
+        size: rand(3.2, 6.2),
         color: Math.random() < 0.65 ? color : pick(PALETTE),
         life: 1,
-        decay: rand(0.024, 0.04),
+        decay: rand(0.024, 0.042),
         angle: rand(0, Math.PI * 2),
         vAngle: rand(-0.15, 0.15),
         kind: Math.random() < 0.5 ? 'circle' : 'square',
@@ -205,9 +260,8 @@
       }
 
       case 'triangle': {
-        const sides = 3;
-        for (let i = 0; i < sides; i++) {
-          const a = (i * Math.PI * 2) / sides - Math.PI / 2;
+        for (let i = 0; i < 3; i++) {
+          const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
           const px = Math.cos(a) * r;
           const py = Math.sin(a) * r;
           if (i === 0) ctx.moveTo(px, py);
@@ -218,9 +272,8 @@
       }
 
       case 'pentagon': {
-        const sides = 5;
-        for (let i = 0; i < sides; i++) {
-          const a = (i * Math.PI * 2) / sides - Math.PI / 2;
+        for (let i = 0; i < 5; i++) {
+          const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
           const px = Math.cos(a) * r * 0.92;
           const py = Math.sin(a) * r * 0.92;
           if (i === 0) ctx.moveTo(px, py);
@@ -231,9 +284,8 @@
       }
 
       case 'hexagon': {
-        const sides = 6;
-        for (let i = 0; i < sides; i++) {
-          const a = (i * Math.PI * 2) / sides;
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI * 2) / 6;
           const px = Math.cos(a) * r * 0.92;
           const py = Math.sin(a) * r * 0.92;
           if (i === 0) ctx.moveTo(px, py);
@@ -273,6 +325,10 @@
 
   function updatePhysics() {
     const cardRect = getCardRect();
+    const exc = settings.excitement;
+    const maxSpeed = 6 + exc * 5.5;
+    const damping = clamp(0.962 + exc * 0.011, 0.96, 0.988);
+    const bounce = clamp(0.65 + exc * 0.16, 0.65, 0.98);
 
     for (let i = 0; i < shapes.length; i++) {
       const s = shapes[i];
@@ -293,26 +349,26 @@
         continue;
       }
 
-      // Gentle ambient float
-      s.driftPhase += s.driftSpeed;
-      s.vx += Math.cos(s.driftPhase) * 0.012;
-      s.vy += Math.sin(s.driftPhase * 0.9) * 0.012;
+      // Ambient float scaled by excitement
+      s.driftPhase += s.driftSpeed * (0.55 + exc * 0.65);
+      s.vx += Math.cos(s.driftPhase) * 0.013 * exc;
+      s.vy += Math.sin(s.driftPhase * 0.9) * 0.013 * exc;
 
-      // Pointer magnetic repulsion
+      // Pointer magnetic repulsion scaled by excitement
       if (pointer.active) {
         const dx = s.x - pointer.x;
         const dy = s.y - pointer.y;
         const dist = Math.hypot(dx, dy);
-        const influenceRadius = 135;
+        const influenceRadius = 110 + exc * 45;
         if (dist > 0.1 && dist < influenceRadius) {
-          const strength = (1 - dist / influenceRadius) * 0.65;
-          s.vx += (dx / dist) * strength + pointer.vx * 0.018;
-          s.vy += (dy / dist) * strength + pointer.vy * 0.018;
-          s.vAngle += (dx > 0 ? 1 : -1) * strength * 0.004;
+          const strength = (1 - dist / influenceRadius) * 0.65 * exc;
+          s.vx += (dx / dist) * strength + pointer.vx * 0.018 * exc;
+          s.vy += (dy / dist) * strength + pointer.vy * 0.018 * exc;
+          s.vAngle += (dx > 0 ? 1 : -1) * strength * 0.0045;
         }
       }
 
-      // Soft repulsion from the hero card so shapes frame it cleanly on desktop
+      // Soft repulsion from the hero card on desktop
       if (cardRect && width > 780) {
         const pad = 16;
         const clampedX = Math.max(cardRect.left - pad, Math.min(s.x, cardRect.right + pad));
@@ -322,47 +378,45 @@
         const dist = Math.hypot(dx, dy);
         if (dist < s.radius) {
           if (dist > 0.1) {
-            const push = (s.radius - dist) * 0.035;
+            const push = (s.radius - dist) * 0.038;
             s.vx += (dx / dist) * push;
             s.vy += (dy / dist) * push;
           } else {
-            // Inside card bounds — gently nudge toward nearest horizontal edge
-            s.vx += s.x < cardRect.cx ? -0.25 : 0.25;
+            s.vx += s.x < cardRect.cx ? -0.28 : 0.28;
           }
         }
       }
 
-      // Damping & speed cap
-      s.vx *= 0.975;
-      s.vy *= 0.975;
+      s.vx *= damping;
+      s.vy *= damping;
       s.vAngle *= 0.985;
 
       const speed = Math.hypot(s.vx, s.vy);
-      if (speed > 9) {
-        s.vx = (s.vx / speed) * 9;
-        s.vy = (s.vy / speed) * 9;
+      if (speed > maxSpeed) {
+        s.vx = (s.vx / speed) * maxSpeed;
+        s.vy = (s.vy / speed) * maxSpeed;
       }
 
       s.x += s.vx;
       s.y += s.vy;
-      s.angle += s.vAngle;
+      s.angle += s.vAngle * (0.6 + exc * 0.5);
 
       // Soft wall bounce
       const margin = s.radius + 10;
       if (s.x < margin) {
         s.x = margin;
-        s.vx = Math.abs(s.vx) * 0.8;
+        s.vx = Math.abs(s.vx) * bounce;
       } else if (s.x > width - margin) {
         s.x = width - margin;
-        s.vx = -Math.abs(s.vx) * 0.8;
+        s.vx = -Math.abs(s.vx) * bounce;
       }
 
       if (s.y < margin) {
         s.y = margin;
-        s.vy = Math.abs(s.vy) * 0.8;
+        s.vy = Math.abs(s.vy) * bounce;
       } else if (s.y > height - margin) {
         s.y = height - margin;
-        s.vy = -Math.abs(s.vy) * 0.8;
+        s.vy = -Math.abs(s.vy) * bounce;
       }
     }
 
@@ -394,7 +448,7 @@
           const dvy = b.vy - a.vy;
           const relVel = dvx * nx + dvy * ny;
           if (relVel < 0) {
-            const impulse = -0.75 * relVel;
+            const impulse = -bounce * relVel;
             if (pointer.draggedShape !== a) {
               a.vx -= impulse * nx * 0.5;
               a.vy -= impulse * ny * 0.5;
@@ -433,7 +487,7 @@
       ctx.save();
       ctx.translate(s.x, s.y);
       ctx.rotate(s.angle);
-      ctx.lineWidth = s.strokeWidth;
+      ctx.lineWidth = s.strokeWidth * (0.85 + settings.size * 0.15);
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.strokeStyle = s.color;
@@ -448,7 +502,6 @@
       ctx.restore();
     }
 
-    // Draw sparks
     for (const p of sparks) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
@@ -498,7 +551,7 @@
     s.filled = !s.filled;
     s.scale = 1.38;
     s.scaleVel = 0.08;
-    s.vAngle = rand(-0.08, 0.08);
+    s.vAngle = rand(-0.08, 0.08) * settings.excitement;
     spawnSparks(s.x, s.y, s.color, 9);
   }
 
@@ -559,7 +612,6 @@
       pointer.draggedShape = null;
       canvas.style.cursor = 'default';
     } else if (!pointer.moved && e.target === canvas) {
-      // Clicked empty canvas space: playful radial nudge + spark burst
       const burstColor = pick(PALETTE);
       spawnSparks(pos.x, pos.y, burstColor, 7);
       for (const s of shapes) {
@@ -567,7 +619,7 @@
         const dy = s.y - pos.y;
         const dist = Math.hypot(dx, dy);
         if (dist > 0.1 && dist < 240) {
-          const force = (1 - dist / 240) * 6;
+          const force = (1 - dist / 240) * 6 * settings.excitement;
           s.vx += (dx / dist) * force;
           s.vy += (dy / dist) * force;
           s.scale = 1.16;
@@ -581,18 +633,193 @@
   // Shuffle button
   if (shuffleBtn) {
     shuffleBtn.addEventListener('click', () => {
+      const impulse = 4.5 + settings.excitement * 2.5;
       for (const s of shapes) {
         s.type = pick(SHAPE_TYPES);
         s.color = pick(PALETTE);
-        s.vx = rand(-5.5, 5.5);
-        s.vy = rand(-5.5, 5.5);
-        s.vAngle = rand(-0.09, 0.09);
+        s.vx = rand(-impulse, impulse);
+        s.vy = rand(-impulse, impulse);
+        s.vAngle = rand(-0.09, 0.09) * settings.excitement;
         s.scale = 1.28;
       }
       spawnSparks(width * 0.72, height * 0.45, pick(PALETTE), 12);
-      if (isReducedMotion) {
-        drawFrame();
+      if (isReducedMotion) drawFrame();
+    });
+  }
+
+  // =========================================================================
+  // Collapsible Rotary Dials (Amount, Size, Excitement)
+  // =========================================================================
+
+  const ARC_LENGTH = 122.52; // 270 degrees of r=26 circle (circumference 163.36)
+  const CIRCUMFERENCE = 163.36;
+  const dialControls = Array.from(document.querySelectorAll('.dial-control'));
+
+  function formatDialValue(key, value) {
+    if (key === 'amount') return String(Math.round(value));
+    if (key === 'size') return `${value.toFixed(1)}×`;
+    if (key === 'excitement') {
+      const pct = Math.round(((value - 0.2) / 2.0) * 100);
+      return `${pct}%`;
+    }
+    return String(value);
+  }
+
+  function updateDialVisual(controlEl, value) {
+    const key = controlEl.dataset.dial;
+    const min = parseFloat(controlEl.dataset.min);
+    const max = parseFloat(controlEl.dataset.max);
+    const norm = clamp((value - min) / (max - min), 0, 1);
+
+    const knob = controlEl.querySelector('.dial-knob');
+    const cap = controlEl.querySelector('.dial-cap');
+    const fill = controlEl.querySelector('.dial-fill');
+    const valueEl = controlEl.querySelector('[data-value]');
+
+    // Angle runs from -135deg to +135deg
+    const deg = -135 + norm * 270;
+    if (cap) cap.style.transform = `rotate(${deg}deg)`;
+    if (fill) fill.style.strokeDasharray = `${(norm * ARC_LENGTH).toFixed(2)} ${CIRCUMFERENCE}`;
+    if (valueEl) valueEl.textContent = formatDialValue(key, value);
+    if (knob) {
+      knob.setAttribute('aria-valuenow', String(Number(value.toFixed(2))));
+      knob.setAttribute('aria-valuetext', formatDialValue(key, value));
+    }
+  }
+
+  function setDialValue(controlEl, rawVal) {
+    const key = controlEl.dataset.dial;
+    const min = parseFloat(controlEl.dataset.min);
+    const max = parseFloat(controlEl.dataset.max);
+    const step = parseFloat(controlEl.dataset.step) || 1;
+    const stepped = Math.round(clamp(rawVal, min, max) / step) * step;
+    const val = Number(stepped.toFixed(2));
+
+    if (key === 'amount') syncShapeCount(val, true);
+    if (key === 'size') applyShapeSize(val);
+    if (key === 'excitement') applyExcitement(val);
+
+    updateDialVisual(controlEl, settings[key]);
+  }
+
+  function syncAllDialUIs() {
+    dialControls.forEach((ctrl) => {
+      const key = ctrl.dataset.dial;
+      if (key in settings) {
+        updateDialVisual(ctrl, settings[key]);
       }
+    });
+  }
+
+  // Wire up pointer drag, scroll wheel, double-click, and keyboard on each dial
+  dialControls.forEach((ctrl) => {
+    const knob = ctrl.querySelector('.dial-knob');
+    if (!knob) return;
+
+    const key = ctrl.dataset.dial;
+    const min = parseFloat(ctrl.dataset.min);
+    const max = parseFloat(ctrl.dataset.max);
+    const step = parseFloat(ctrl.dataset.step) || 1;
+
+    let dragging = false;
+    let startY = 0;
+    let startVal = settings[key];
+
+    knob.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      dragging = true;
+      startY = e.clientY;
+      startVal = settings[key];
+      knob.classList.add('is-dragging');
+      knob.setPointerCapture(e.pointerId);
+    });
+
+    knob.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      e.stopPropagation();
+      const dy = startY - e.clientY; // drag up increases value
+      const sensitivity = (max - min) / 110;
+      setDialValue(ctrl, startVal + dy * sensitivity);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      knob.classList.remove('is-dragging');
+      if (e && knob.hasPointerCapture(e.pointerId)) {
+        knob.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    knob.addEventListener('pointerup', endDrag);
+    knob.addEventListener('pointercancel', endDrag);
+
+    knob.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const dir = e.deltaY < 0 ? 1 : -1;
+      setDialValue(ctrl, settings[key] + dir * step);
+    }, { passive: false });
+
+    knob.addEventListener('dblclick', () => {
+      const def = key === 'amount' ? defaultAmountForViewport() : parseFloat(ctrl.dataset.default);
+      setDialValue(ctrl, def);
+    });
+
+    knob.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') next = settings[key] + step;
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') next = settings[key] - step;
+      else if (e.key === 'PageUp') next = settings[key] + step * 3;
+      else if (e.key === 'PageDown') next = settings[key] - step * 3;
+      else if (e.key === 'Home') next = min;
+      else if (e.key === 'End') next = max;
+
+      if (next !== null) {
+        e.preventDefault();
+        setDialValue(ctrl, next);
+      }
+    });
+  });
+
+  // Popover toggle & Reset
+  function setPopoverOpen(open) {
+    if (!dialPopover || !tuneBtn) return;
+    dialPopover.classList.toggle('is-open', open);
+    dialPopover.setAttribute('aria-hidden', String(!open));
+    tuneBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  if (tuneBtn && dialPopover) {
+    tuneBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dialPopover.classList.contains('is-open');
+      setPopoverOpen(!isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        dialPopover.classList.contains('is-open') &&
+        !dialPopover.contains(e.target) &&
+        !tuneBtn.contains(e.target)
+      ) {
+        setPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dialPopover.classList.contains('is-open')) {
+        setPopoverOpen(false);
+        tuneBtn.focus();
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      syncShapeCount(defaultAmountForViewport(), true);
+      applyShapeSize(1.0);
+      applyExcitement(1.0);
+      syncAllDialUIs();
     });
   }
 
@@ -609,6 +836,7 @@
 
   window.addEventListener('resize', resize);
   resize();
+  syncAllDialUIs();
 
   if (isReducedMotion) {
     drawFrame();

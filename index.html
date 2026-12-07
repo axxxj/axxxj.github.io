@@ -105,18 +105,118 @@
       </div>
     </div>
 
-    <div class="playground-controls" aria-label="Interactive background controls">
-      <span class="playground-controls__hint">Click or flick the shapes</span>
-      <button id="playground-shuffle" class="playground-controls__btn" type="button">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="16 3 21 3 21 8"></polyline>
-          <line x1="4" y1="20" x2="21" y2="3"></line>
-          <polyline points="21 16 21 21 16 21"></polyline>
-          <line x1="15" y1="15" x2="21" y2="21"></line>
-          <line x1="4" y1="4" x2="9" y2="9"></line>
-        </svg>
-        Shuffle
-      </button>
+    <div class="playground-hud" aria-label="Interactive background controls">
+      <div
+        id="playground-dials"
+        class="dial-popover"
+        role="region"
+        aria-label="Playground settings"
+        aria-hidden="true"
+      >
+        <div class="dial-popover__header">
+          <span class="dial-popover__title">// playground dials</span>
+          <button id="playground-reset" class="dial-popover__reset" type="button">Reset</button>
+        </div>
+
+        <div class="dial-grid">
+          <div class="dial-control" data-dial="amount" data-min="6" data-max="36" data-step="1" data-default="22">
+            <div
+              class="dial-knob dial-knob--coral"
+              role="slider"
+              tabindex="0"
+              aria-label="Shape amount"
+              aria-valuemin="6"
+              aria-valuemax="36"
+              aria-valuenow="22"
+              title="Drag up/down or use arrow keys"
+            >
+              <svg class="dial-svg" viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="dial-track" cx="32" cy="32" r="26"></circle>
+                <circle class="dial-fill" cx="32" cy="32" r="26"></circle>
+              </svg>
+              <div class="dial-cap">
+                <span class="dial-needle"></span>
+              </div>
+            </div>
+            <span class="dial-label">Amount</span>
+            <span class="dial-value" data-value>22</span>
+          </div>
+
+          <div class="dial-control" data-dial="size" data-min="0.6" data-max="1.6" data-step="0.05" data-default="1">
+            <div
+              class="dial-knob dial-knob--emerald"
+              role="slider"
+              tabindex="0"
+              aria-label="Shape size"
+              aria-valuemin="0.6"
+              aria-valuemax="1.6"
+              aria-valuenow="1"
+              title="Drag up/down or use arrow keys"
+            >
+              <svg class="dial-svg" viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="dial-track" cx="32" cy="32" r="26"></circle>
+                <circle class="dial-fill" cx="32" cy="32" r="26"></circle>
+              </svg>
+              <div class="dial-cap">
+                <span class="dial-needle"></span>
+              </div>
+            </div>
+            <span class="dial-label">Size</span>
+            <span class="dial-value" data-value>1.0×</span>
+          </div>
+
+          <div class="dial-control" data-dial="excitement" data-min="0.2" data-max="2.2" data-step="0.1" data-default="1">
+            <div
+              class="dial-knob dial-knob--cobalt"
+              role="slider"
+              tabindex="0"
+              aria-label="Excitement level"
+              aria-valuemin="0.2"
+              aria-valuemax="2.2"
+              aria-valuenow="1"
+              title="Drag up/down or use arrow keys"
+            >
+              <svg class="dial-svg" viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="dial-track" cx="32" cy="32" r="26"></circle>
+                <circle class="dial-fill" cx="32" cy="32" r="26"></circle>
+              </svg>
+              <div class="dial-cap">
+                <span class="dial-needle"></span>
+              </div>
+            </div>
+            <span class="dial-label">Excitement</span>
+            <span class="dial-value" data-value>50%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="playground-controls">
+        <span class="playground-controls__hint">Click or flick the shapes</span>
+        <button id="playground-shuffle" class="playground-controls__btn" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          Shuffle
+        </button>
+        <button
+          id="playground-tune"
+          class="playground-controls__btn playground-controls__btn--icon"
+          type="button"
+          aria-expanded="false"
+          aria-controls="playground-dials"
+          aria-label="Tune playground dials"
+          title="Tune playground dials"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"></circle>
+            <line x1="12" y1="12" x2="16" y2="8"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </section>
 
