@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=54" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -74,8 +74,8 @@
 
         <p class="hero__lead">
           I'm <strong>Andrew James</strong> — a UX design leader with over 18 years shaping joyful
-          interactive experiences across AAA console games at <strong>Microsoft</strong> and award-winning
-          family apps at <strong>Nosy Crow</strong>. I help teams turn complex ideas into clear,
+          interactive experiences across AAA console &amp; PC games at <strong>Microsoft</strong> and award-winning
+          mobile family apps at <strong>Nosy Crow</strong>. <br><br>I help teams turn complex ideas into clear,
           welcoming player journeys and scalable UX systems.
         </p>
 
@@ -106,14 +106,14 @@
         </div>
 
         <div class="dial-grid">
-          <div class="dial-control" data-dial="amount" data-min="6" data-max="36" data-step="1" data-default="22">
+          <div class="dial-control" data-dial="amount" data-min="6" data-max="56" data-step="1" data-default="22">
             <div
               class="dial-knob dial-knob--coral"
               role="slider"
               tabindex="0"
               aria-label="Shape amount"
               aria-valuemin="6"
-              aria-valuemax="36"
+              aria-valuemax="56"
               aria-valuenow="22"
               title="Drag up/down or use arrow keys"
             >
@@ -129,14 +129,14 @@
             <span class="dial-value" data-value>22</span>
           </div>
 
-          <div class="dial-control" data-dial="size" data-min="0.6" data-max="1.6" data-step="0.05" data-default="1">
+          <div class="dial-control" data-dial="size" data-min="0.6" data-max="2.0" data-step="0.05" data-default="1">
             <div
               class="dial-knob dial-knob--emerald"
               role="slider"
               tabindex="0"
               aria-label="Shape size"
               aria-valuemin="0.6"
-              aria-valuemax="1.6"
+              aria-valuemax="2.0"
               aria-valuenow="1"
               title="Drag up/down or use arrow keys"
             >
@@ -217,7 +217,7 @@
             <h2 class="section-title">How I approach UX</h2>
           </div>
           <p class="section-subtitle">
-            Great UX is equal parts player empathy, resilient systems, and empowering the people
+            Great UX is equal parts player empathy, considered systems, and empowering the people
             building the product. Here is how those three pillars come together in my work.
           </p>
         </div>
@@ -225,74 +225,86 @@
         <div class="pillars-grid">
           <!-- Pillar 1: Craft -->
           <article class="pillar-card pillar-card--coral reveal">
-            <div class="pillar-card__icon pillar-card__icon--coral" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon
-                  points="22,5 26.8,15.2 38,16.6 29.7,24.3 31.9,35.4 22,29.9 12.1,35.4 14.3,24.3 6,16.6 17.2,15.2"
-                  fill="currentColor"
-                  fill-opacity="0.12"
-                ></polygon>
-              </svg>
+            <div class="pillar-card__header">
+              <div class="pillar-card__icon pillar-card__icon--coral" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon
+                    points="22,5 26.8,15.2 38,16.6 29.7,24.3 31.9,35.4 22,29.9 12.1,35.4 14.3,24.3 6,16.6 17.2,15.2"
+                    fill="currentColor"
+                    fill-opacity="0.12"
+                  ></polygon>
+                </svg>
+              </div>
+              <h3 class="pillar-card__title">Design Craft</h3>
             </div>
-            <h3 class="pillar-card__title">Craft of Design</h3>
-            <p class="pillar-card__lead">
-              Informed players become engaged players. I focus on clarity, joy, and removing
-              unintentional friction across the whole experience.
-            </p>
-            <ul class="pillar-card__list">
-              <li><strong>Accessibility by default:</strong> Embedding inclusive design from day one rather than treating it as a late compliance pass.</li>
-              <li><strong>Evidence-led iteration:</strong> Frontloading User Research and Player Insights on early prototypes to validate mental models before engineering lock-in.</li>
-              <li><strong>Beyond the UI layer:</strong> Bridging interface, controls, and core game design so systems feel cohesive and natural.</li>
-            </ul>
+            <div class="pillar-card__body">
+              <p class="pillar-card__lead">
+                Players must first understand to be engaged. <br>I like to focus on clarity, joy, and removing
+                unintentional friction across the whole experience.
+              </p>
+              <ul class="pillar-card__list">
+                <li><strong>Accessible &amp; safe by default:</strong> Embedding inclusive, trust-led, and age-appropriate design from day one rather than treating it as a late compliance pass.</li>
+                <li><strong>Evidence-led iteration:</strong> Frontloading User Research, behavioural analytics, and Player Insights on early prototypes to validate mental models before production starts.</li>
+                <li><strong>Beyond the UI layer:</strong> Bridging interface, controls, and core game design so systems feel cohesive and natural.</li>
+              </ul>
+            </div>
           </article>
 
           <!-- Pillar 2: Workflows -->
           <article class="pillar-card pillar-card--emerald reveal">
-            <div class="pillar-card__icon pillar-card__icon--emerald" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon
-                  points="22,6 35.9,14 35.9,30 22,38 8.1,30 8.1,14"
-                  fill="currentColor"
-                  fill-opacity="0.12"
-                ></polygon>
-              </svg>
+            <div class="pillar-card__header">
+              <div class="pillar-card__icon pillar-card__icon--emerald" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon
+                    points="22,6 35.9,14 35.9,30 22,38 8.1,30 8.1,14"
+                    fill="currentColor"
+                    fill-opacity="0.12"
+                  ></polygon>
+                </svg>
+              </div>
+              <h3 class="pillar-card__title">Workflows &amp; Systems</h3>
             </div>
-            <h3 class="pillar-card__title">Workflows &amp; Systems</h3>
-            <p class="pillar-card__lead">
-              UX teams should be force multipliers, not bottlenecks. I design the pipelines and
-              shared libraries that keep multi-discipline teams moving fast.
-            </p>
-            <ul class="pillar-card__list">
-              <li><strong>Design systems as a studio hub:</strong> Living Figma libraries that align design, engineering, and stakeholders around one source of truth.</li>
-              <li><strong>Eliminating gatekeeping:</strong> Automating repetitive asset pipelines and empowering non-UI teams so designers focus on high-impact problems.</li>
-              <li><strong>Inclusive critiques:</strong> Structured, async-friendly review rituals where every voice shapes the quality bar.</li>
-            </ul>
+            <div class="pillar-card__body">
+              <p class="pillar-card__lead">
+                UX teams should level up everyone, not be bottlenecks. I design the pipelines and
+                shared libraries that keep multi-discipline teams moving fast.
+              </p>
+              <ul class="pillar-card__list">
+                <li><strong>Design systems as a studio hub:</strong> Living Figma libraries that align design, engineering, and stakeholders around one source of truth.</li>
+                <li><strong>Eliminating gatekeeping:</strong> Automating repetitive asset pipelines and empowering non-UI teams so designers focus on high-impact problems.</li>
+                <li><strong>Inclusive critiques:</strong> Structured review rituals where every voice shapes the final quality.</li>
+              </ul>
+            </div>
           </article>
 
           <!-- Pillar 3: Leadership -->
           <article class="pillar-card pillar-card--cobalt reveal">
-            <div class="pillar-card__icon pillar-card__icon--cobalt" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="6" x2="22" y2="14"></line>
-                <line x1="22" y1="30" x2="22" y2="38"></line>
-                <line x1="6" y1="22" x2="14" y2="22"></line>
-                <line x1="30" y1="22" x2="38" y2="22"></line>
-                <line x1="10.7" y1="10.7" x2="16.3" y2="16.3"></line>
-                <line x1="27.7" y1="27.7" x2="33.3" y2="33.3"></line>
-                <line x1="33.3" y1="10.7" x2="27.7" y2="16.3"></line>
-                <line x1="16.3" y1="27.7" x2="10.7" y2="33.3"></line>
-              </svg>
+            <div class="pillar-card__header">
+              <div class="pillar-card__icon pillar-card__icon--cobalt" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="6" x2="22" y2="14"></line>
+                  <line x1="22" y1="30" x2="22" y2="38"></line>
+                  <line x1="6" y1="22" x2="14" y2="22"></line>
+                  <line x1="30" y1="22" x2="38" y2="22"></line>
+                  <line x1="10.7" y1="10.7" x2="16.3" y2="16.3"></line>
+                  <line x1="27.7" y1="27.7" x2="33.3" y2="33.3"></line>
+                  <line x1="33.3" y1="10.7" x2="27.7" y2="16.3"></line>
+                  <line x1="16.3" y1="27.7" x2="10.7" y2="33.3"></line>
+                </svg>
+              </div>
+              <h3 class="pillar-card__title">Leadership &amp; Strategy</h3>
             </div>
-            <h3 class="pillar-card__title">Leadership &amp; Strategy</h3>
-            <p class="pillar-card__lead">
-              Influence is earned through trust, calm judgment, and connecting player value directly
-              to long-term studio and business outcomes.
-            </p>
-            <ul class="pillar-card__list">
-              <li><strong>Upstream strategic horizon:</strong> Embedding UX 6–12 months ahead of delivery to spot cross-team opportunities early.</li>
-              <li><strong>Guardianship vs. execution:</strong> Coaching internal designers and co-dev partners toward true autonomy while holding a crisp quality bar.</li>
-              <li><strong>Business-aligned prioritization:</strong> Tying UX investments directly to player retention, onboarding, and sustainable resourcing.</li>
-            </ul>
+            <div class="pillar-card__body">
+              <p class="pillar-card__lead">
+                Influence is earned through trust, calm judgment, and connecting player value directly
+                to long-term studio and business outcomes.
+              </p>
+              <ul class="pillar-card__list">
+                <li><strong>Future opportunities &amp; impact:</strong> Embedding UX 6–12 months ahead of delivery to spot cross-team opportunities early.</li>
+                <li><strong>Building &amp; empowering teams:</strong> Hiring, mentoring, and coaching internal designers and co-dev partners toward true autonomy while holding a crisp quality bar.</li>
+                <li><strong>Business alignment as standard:</strong> Tying UX investments directly to player retention, onboarding, and sustainable resourcing.</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
@@ -304,220 +316,398 @@
         <div class="section-header section-header--split reveal">
           <div>
             <div class="section-kicker">case studies</div>
-            <h2 class="section-title">Selected leadership themes</h2>
+            <h2 class="section-title">What I've done</h2>
           </div>
           <p class="section-subtitle">
-            A high-level TL;DR of the problems I've led across live-service and pre-production.
+            A high-level TL;DR of the problems &amp; solutions I've led across in live-service and pre-production.
             Expand any card to dig into the approach and impact.
           </p>
         </div>
 
-        <div class="case-studies">
-          <!-- Case Study 1 -->
-          <article class="case-card reveal">
-            <div class="case-card__bar case-card__bar--coral" aria-hidden="true"></div>
-            <div class="case-card__summary">
-              <div>
-                <h3 class="case-card__title">Foundations &amp; Systems for Emerging Play</h3>
-                <p class="case-card__tldr">
-                  Establishing cohesive UX frameworks in ambiguous early pre-production and building
-                  extensible live-service architectures designed to evolve for years without
-                  accumulating UI debt.
-                </p>
-                <ul class="case-card__highlights">
-                  <li>Unifying disparate gameplay pillars</li>
-                  <li>Playtest-ready prototyping pipelines</li>
-                  <li>Evergreen live-service frameworks</li>
-                </ul>
-              </div>
+        <div class="case-showcase reveal" data-case-showcase>
+          <!-- Named 3-Tab Selector Bar (all 3 themes visible upfront) -->
+          <div class="case-showcase__bar">
+            <div class="case-tabs" role="tablist" aria-label="Selected case studies">
+              <button
+                id="case-tab-0"
+                class="case-tab case-tab--coral is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="case-panel-0"
+                data-slide="0"
+              >
+                <span class="case-tab__text">Foundations &amp; Systems</span>
+              </button>
 
               <button
-                class="case-toggle"
+                id="case-tab-1"
+                class="case-tab case-tab--emerald"
                 type="button"
-                aria-expanded="false"
-                aria-controls="case-details-1"
+                role="tab"
+                aria-selected="false"
+                aria-controls="case-panel-1"
+                data-slide="1"
               >
-                <span class="case-toggle__label">Explore case study</span>
-                <svg class="case-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
+                <span class="case-tab__text">Accessible Onboarding</span>
+              </button>
+
+              <button
+                id="case-tab-2"
+                class="case-tab case-tab--violet"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="case-panel-2"
+                data-slide="2"
+              >
+                <span class="case-tab__text">Scaling UX &amp; Co-Dev</span>
               </button>
             </div>
 
-            <div id="case-details-1" class="case-card__details" aria-hidden="true">
-              <div class="case-card__details-inner">
-                <div class="case-card__body">
-                  <div class="case-grid">
-                    <div class="case-block">
-                      <h4>The Challenge</h4>
-                      <p>
-                        In early pre-production, game pillars evolve rapidly and UX often arrives
-                        too late to shape the player's mental model. Meanwhile, in mature live
-                        service (<em>Sea of Thieves</em>), shipping one-off screens creates
-                        maintenance overhead and bottlenecks content teams.
-                      </p>
-                    </div>
+            <div class="case-nav" aria-label="Case study carousel navigation">
+              <span class="case-nav__counter" aria-live="polite">1 / 3</span>
+              <button class="case-nav__btn" type="button" data-case-prev aria-label="Previous case study">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button class="case-nav__btn" type="button" data-case-next aria-label="Next case study">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
 
-                    <div class="case-block">
-                      <h4>My Approach</h4>
-                      <ul>
-                        <li><strong>Systems over screens:</strong> Architected reusable, services-driven frameworks (such as <em>Seasons</em>, in-game <em>Events</em>, and <em>Quest Board</em>) built for long-term extensibility.</li>
-                        <li><strong>Unifying ambiguous visions:</strong> Partnered with title leadership in early pre-production to connect fragmented gameplay pillars into a single, understandable player journey.</li>
-                        <li><strong>Rapid playtest readiness:</strong> Streamlined early UI/UX pipelines so foundational concepts could be validated with real players quickly.</li>
-                      </ul>
-                    </div>
+          <!-- Spacious Single-Card Showcase Stage -->
+          <div class="case-stage" data-case-stage data-active-accent="coral">
 
-                    <div class="case-block">
-                      <h4>Impact</h4>
-                      <ul>
-                        <li>Decoupled live content teams from heavy patch dependencies through self-serve, extensible UI architectures.</li>
-                        <li>Brought upstream UX clarity to ambiguous discovery spaces, stepping beyond traditional UI remit to close gameplay and progression gaps.</li>
-                        <li>Positioned major new player-driven pillars as scalable long-term foundations rather than one-off features.</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <p class="case-note">
-                    <strong>Note:</strong> Unreleased pre-production work is kept intentionally high-level here to respect confidentiality; I'm always happy to discuss the underlying UX systems, discovery methods, and leadership lessons in conversation.
+            <!-- Slide 1 -->
+            <article
+              id="case-panel-0"
+              class="case-slide is-active"
+              role="tabpanel"
+              aria-labelledby="case-tab-0"
+              data-accent="coral"
+            >
+              <div class="case-slide__hero">
+                <button
+                  type="button"
+                  class="case-slide__media case-slide__media--coral"
+                  data-case-reel
+                  data-lightbox-src="images/work/case-systems.webp"
+                  data-lightbox-caption="Sea of Thieves — Custom Seas: player-driven rules and foundational emerging play UX."
+                  aria-label="Enlarge Foundations and Systems screenshot"
+                >
+                  <img
+                    class="case-photo is-current"
+                    src="images/work/case-systems.webp"
+                    alt="Sea of Thieves Custom Seas UI showcasing player-driven rules and new ways to play"
+                    data-caption="Sea of Thieves — Custom Seas: player-driven rules and foundational emerging play UX."
+                    width="1280"
+                    height="720"
+                    loading="eager"
+                  />
+                  <img
+                    class="case-photo"
+                    src="images/work/case-systems-2.webp"
+                    alt="Sea of Thieves Seasons evergreen live-service progression UI"
+                    data-caption="Sea of Thieves — Seasons: evergreen live-service progression framework built for long-term extensibility."
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                  <img
+                    class="case-photo"
+                    src="images/work/case-systems-3.webp"
+                    alt="Sea of Thieves Seasons reward showcase and visual pipeline"
+                    data-caption="Sea of Thieves — Seasons: scalable reward track and self-serve visual content pipeline."
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                  <span class="case-media-dots" aria-hidden="true"></span>
+                </button>
+
+                <div class="case-slide__content">
+                  <h3 class="case-card__title">Foundations &amp; Systems for Emerging Play</h3>
+                  <p class="case-card__tldr">
+                    Establishing cohesive UX frameworks in ambiguous early pre-production and building
+                    extensible live-service architectures designed to evolve for years without
+                    accumulating UI &amp; UX debt.
                   </p>
+                  <ul class="case-card__highlights">
+                    <li>Unifying pillars</li>
+                    <li>Playtest pipelines</li>
+                    <li>Evergreen frameworks</li>
+                  </ul>
+
+                  <div class="case-slide__actions">
+                    <button
+                      class="case-toggle"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="case-details-1"
+                    >
+                      <span class="case-toggle__label">Show more</span>
+                      <svg class="case-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
 
-          <!-- Case Study 2 -->
-          <article class="case-card reveal">
-            <div class="case-card__bar case-card__bar--emerald" aria-hidden="true"></div>
-            <div class="case-card__summary">
-              <div>
-                <h3 class="case-card__title">Accessible Onboarding &amp; Frictionless Player Journeys</h3>
-                <p class="case-card__tldr">
-                  Reducing early cognitive load and making accessibility a day-one standard across
-                  major front-end overhauls, progression loops, and welcoming a new wave of players
-                  for the PlayStation launch.
-                </p>
-                <ul class="case-card__highlights">
-                  <li>Front-End &amp; Quest Table clarity</li>
-                  <li>Accessibility-first onboarding</li>
-                  <li>Research-validated flows</li>
-                </ul>
-              </div>
+              <div id="case-details-1" class="case-card__details" aria-hidden="true">
+                <div class="case-card__details-inner">
+                  <div class="case-card__body">
+                    <div class="case-grid">
+                      <div class="case-block">
+                        <h4>The Challenge</h4>
+                        <p>
+                          In early pre-production, game pillars evolve rapidly and UX often arrives
+                          too late to shape the player's mental model. Meanwhile, in mature live
+                          service (<em>Sea of Thieves</em>), shipping one-off screens creates
+                          maintenance overhead and bottlenecks content teams.
+                        </p>
+                        <p>
+                          <strong><em>Note: Confidentiality agreements prevent me from sharing specific unannounced project details.</em></strong> 
+                        </p>
+                      </div>
 
-              <button
-                class="case-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="case-details-2"
-              >
-                <span class="case-toggle__label">Explore case study</span>
-                <svg class="case-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-            </div>
+                      <div class="case-block">
+                        <h4>My Approach</h4>
+                        <ul>
+                          <li><strong>Systems over screens:</strong> Architected reusable, services-driven frameworks (such as <em>Seasons</em>, in-game <em>Events</em>, and player-generated <em>Quest Board</em> play) built for long-term extensibility.</li>
+                          <li><strong>Unifying ambiguous visions:</strong> Partnered with title leadership in early pre-production to connect fragmented gameplay pillars into a single, understandable player journey.</li>
+                          <li><strong>Rapid playtest readiness:</strong> Streamlined early UI/UX pipelines so foundational concepts could be validated with real players quickly.</li>
+                        </ul>
+                      </div>
 
-            <div id="case-details-2" class="case-card__details" aria-hidden="true">
-              <div class="case-card__details-inner">
-                <div class="case-card__body">
-                  <div class="case-grid">
-                    <div class="case-block">
-                      <h4>The Challenge</h4>
-                      <p>
-                        Years of rich live-service updates can make a beloved sandbox daunting for
-                        new and returning players. Onboarding, discoverability, and cross-platform
-                        clarity needed to welcome millions of players without losing the game's
-                        playful charm.
-                      </p>
-                    </div>
-
-                    <div class="case-block">
-                      <h4>My Approach</h4>
-                      <ul>
-                        <li><strong>Frontloaded User Research:</strong> Partnered with UXR and Player Insights on wireframes and session-start flows—refining real friction points instead of over-engineering.</li>
-                        <li><strong>Guided discoverability:</strong> Led Front-End and <em>Quest Table</em> UX alignment across teams so new players immediately understood where to find repeatable fun.</li>
-                        <li><strong>Inclusive by default:</strong> Introduced an early-trigger Accessibility Modal, raised baseline front-end compliance, and led UI readiness for the PlayStation launch.</li>
-                      </ul>
-                    </div>
-
-                    <div class="case-block">
-                      <h4>Impact</h4>
-                      <ul>
-                        <li>Clearer session entry and progression comprehension for first-time and lapsed players.</li>
-                        <li>Shifted accessibility upstream—canvassing direct player feedback early rather than relying on late-stage certification fixes.</li>
-                        <li>Smooth platform-native UI compliance and onboarding readiness for cross-platform expansion.</li>
-                      </ul>
+                      <div class="case-block">
+                        <h4>Impact</h4>
+                        <ul>
+                          <li>Decoupled live content teams from heavy patch dependencies through self-serve, extensible UI architectures.</li>
+                          <li>Brought UX clarity to ambiguous discovery spaces, stepping beyond traditional UI remit to close gameplay and progression gaps.</li>
+                          <li>Positioned major new player-driven pillars as scalable long-term foundations rather than one-off features.</li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Case Study 3 -->
-          <article class="case-card reveal">
-            <div class="case-card__bar case-card__bar--violet" aria-hidden="true"></div>
-            <div class="case-card__summary">
-              <div>
-                <h3 class="case-card__title">Scaling UX Across Teams &amp; Co-Dev Partners</h3>
-                <p class="case-card__tldr">
-                  Growing internal UX capability and building a flagship co-development model that
-                  nearly doubled team bandwidth—turning external partners from a reactive service
-                  into autonomous, business-aware collaborators.
-                </p>
-                <ul class="case-card__highlights">
-                  <li>Flagship co-dev integration</li>
-                  <li>Self-serve tooling &amp; Figma governance</li>
-                  <li>Coaching designers toward autonomy</li>
-                </ul>
+            <!-- Slide 2 -->
+            <article
+              id="case-panel-1"
+              class="case-slide"
+              role="tabpanel"
+              aria-labelledby="case-tab-1"
+              data-accent="emerald"
+              hidden
+            >
+              <div class="case-slide__hero">
+                <button
+                  type="button"
+                  class="case-slide__media case-slide__media--emerald"
+                  data-case-reel
+                  data-lightbox-src="images/work/case-onboarding.webp"
+                  data-lightbox-caption="Sea of Thieves — Front-End Discover & Play onboarding flow designed for clarity across Xbox, PC, and PlayStation."
+                  aria-label="Enlarge Accessible Onboarding screenshot"
+                >
+                  <img
+                    class="case-photo is-current"
+                    src="images/work/case-onboarding.webp"
+                    alt="Sea of Thieves front-end Discover screen welcoming new and returning players"
+                    data-caption="Sea of Thieves — Front-End Discover & Play onboarding flow designed for clarity across Xbox, PC, and PlayStation."
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                  <img
+                    class="case-photo"
+                    src="images/work/case-onboarding-2.webp"
+                    alt="Sea of Thieves early-trigger Accessibility and Quality of Life settings modal"
+                    data-caption="Sea of Thieves — Early-trigger Accessibility & Quality of Life settings modal embedded at the start of onboarding."
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                  <span class="case-media-dots" aria-hidden="true"></span>
+                </button>
+
+                <div class="case-slide__content">
+                  <h3 class="case-card__title">Accessible Onboarding &amp; Frictionless Player Journeys</h3>
+                  <p class="case-card__tldr">
+                    Reducing early cognitive load and making accessibility a day-one standard across
+                    major front-end overhauls, progression loops, and welcoming a new wave of players
+                    for the PlayStation launch.
+                  </p>
+                  <ul class="case-card__highlights">
+                    <li>Front-End clarity</li>
+                    <li>Accessible onboarding</li>
+                    <li>Research-led flows</li>
+                  </ul>
+
+                  <div class="case-slide__actions">
+                    <button
+                      class="case-toggle"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="case-details-2"
+                    >
+                      <span class="case-toggle__label">Show more</span>
+                      <svg class="case-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              <button
-                class="case-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="case-details-3"
-              >
-                <span class="case-toggle__label">Explore case study</span>
-                <svg class="case-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-            </div>
+              <div id="case-details-2" class="case-card__details" aria-hidden="true">
+                <div class="case-card__details-inner">
+                  <div class="case-card__body">
+                    <div class="case-grid">
+                      <div class="case-block">
+                        <h4>The Challenge</h4>
+                        <p>
+                          Years of rich live-service updates can make a beloved sandbox daunting for
+                          new and returning players. Onboarding, discoverability, and cross-platform
+                          clarity was needed to welcome millions of players without losing the game's
+                          playful charm.
+                        </p>
+                      </div>
 
-            <div id="case-details-3" class="case-card__details" aria-hidden="true">
-              <div class="case-card__details-inner">
-                <div class="case-card__body">
-                  <div class="case-grid">
-                    <div class="case-block">
-                      <h4>The Challenge</h4>
-                      <p>
-                        Supporting a high-cadence live-service title while expanding into
-                        multi-title studio development required scaling UX capacity without diluting
-                        craft, tribal knowledge, or cross-team trust.
-                      </p>
-                    </div>
+                      <div class="case-block">
+                        <h4>My Approach</h4>
+                        <ul>
+                          <li><strong>Frontloaded User Research:</strong> Partnered with UXR and Player Insights on wireframes and session-start flows—refining real friction points instead of over-engineering.</li>
+                          <li><strong>Guided discoverability:</strong> Led Front-End and <em>"Quest Table"</em> UX alignment across teams so new players immediately understood where to find repeatable fun.</li>
+                          <li><strong>Inclusive &amp; brand-native by default:</strong> Introduced an early-trigger Accessibility Modal, upheld brand and licensed-IP standards across major crossovers, and led UI readiness for the PlayStation launch.</li>
+                        </ul>
+                      </div>
 
-                    <div class="case-block">
-                      <h4>My Approach</h4>
-                      <ul>
-                        <li><strong>Codifying craft &amp; tooling:</strong> Spearheaded the studio's Figma design system, security-conscious workspace governance, and automated asset pipelines.</li>
-                        <li><strong>From service to partnership:</strong> Onboarded and culturally embedded external co-dev teams—coaching them to question briefs, engage game teams directly, and prioritize by business impact.</li>
-                        <li><strong>Stepping back to elevate others:</strong> Intentionally moved out of critical-path IC reviews so internal and partner designers could own stakeholder relationships.</li>
-                      </ul>
-                    </div>
-
-                    <div class="case-block">
-                      <h4>Impact</h4>
-                      <ul>
-                        <li>Widely recognized across the studio as a benchmark co-dev success story.</li>
-                        <li>Sustained live-service delivery quality across multiple external studios while unlocking internal UX leadership for new initiatives.</li>
-                        <li>Built a more resilient, inclusive UX culture where knowledge is shared rather than siloed.</li>
-                      </ul>
+                      <div class="case-block">
+                        <h4>Impact</h4>
+                        <ul>
+                          <li>Clearer session entry and progression comprehension for first-time and lapsed players.</li>
+                          <li>Shifted accessibility upstream—canvassing direct player feedback early rather than relying on late-stage certification fixes.</li>
+                          <li>Smooth platform-native UI compliance and onboarding readiness for cross-platform expansion.</li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+
+            <!-- Slide 3 -->
+            <article
+              id="case-panel-2"
+              class="case-slide"
+              role="tabpanel"
+              aria-labelledby="case-tab-2"
+              data-accent="violet"
+              hidden
+            >
+              <div class="case-slide__hero">
+                <button
+                  type="button"
+                  class="case-slide__media case-slide__media--violet"
+                  data-case-reel
+                  data-lightbox-src="images/work/case-scaling.webp"
+                  data-lightbox-caption="Sea of Thieves — Pirate Emporium & Season Pass live-service storefront scaled across internal and co-dev teams, including licensed-IP crossovers."
+                  aria-label="Enlarge Scaling UX screenshot"
+                >
+                  <img
+                    class="case-photo is-current"
+                    src="images/work/case-scaling.webp"
+                    alt="Sea of Thieves Pirate Emporium and Season Pass storefront featuring licensed-IP crossovers"
+                    data-caption="Sea of Thieves — Pirate Emporium & Season Pass live-service storefront scaled across internal and co-dev teams, including licensed-IP crossovers."
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                  <img
+                    class="case-photo"
+                    src="images/work/case-scaling-2.webp"
+                    alt="Sea of Thieves Season 20 progression UI built on the shared Figma design system"
+                    data-caption="Sea of Thieves — Consistent Figma design-system craft scaled across internal and co-development studios."
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                  <span class="case-media-dots" aria-hidden="true"></span>
+                </button>
+
+                <div class="case-slide__content">
+                  <h3 class="case-card__title">Scaling UX Across Teams &amp; Co-Dev Partners</h3>
+                  <p class="case-card__tldr">
+                    Growing internal UX capability and helping to build a flagship co-development model that
+                    nearly doubled team bandwidth, turning external partners from a reactive service
+                    into autonomous, business-aware collaborators.
+                  </p>
+                  <ul class="case-card__highlights">
+                    <li>Co-dev integration</li>
+                    <li>Figma governance</li>
+                    <li>Team autonomy</li>
+                  </ul>
+
+                  <div class="case-slide__actions">
+                    <button
+                      class="case-toggle"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="case-details-3"
+                    >
+                      <span class="case-toggle__label">Show more</span>
+                      <svg class="case-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="case-details-3" class="case-card__details" aria-hidden="true">
+                <div class="case-card__details-inner">
+                  <div class="case-card__body">
+                    <div class="case-grid">
+                      <div class="case-block">
+                        <h4>The Challenge</h4>
+                        <p>
+                          Supporting a high-cadence live-service title while expanding into a
+                          multi-title studio required scaling UX capacity, without diluting
+                          craft, tribal knowledge, or cross-team trust.
+                        </p>
+                      </div>
+
+                      <div class="case-block">
+                        <h4>My Approach</h4>
+                        <ul>
+                          <li><strong>Codifying craft &amp; tooling:</strong> Spearheaded the studio's Figma design system, security-conscious workspace governance, and automated asset pipelines.</li>
+                          <li><strong>From service to partnership:</strong> Onboarded and culturally embedded external co-dev teams—coaching them to question briefs, engage game teams directly, and prioritize by business impact.</li>
+                          <li><strong>Growing &amp; elevating talent:</strong> Hired, mentored, and line-managed internal UX designers while stepping out of critical-path IC reviews so both internal and partner designers owned stakeholder relationships.</li>
+                        </ul>
+                      </div>
+
+                      <div class="case-block">
+                        <h4>Impact</h4>
+                        <ul>
+                          <li>Widely recognized across the studio as a benchmark co-dev success story.</li>
+                          <li>Sustained live-service delivery quality across multiple external studios while unlocking internal UX leadership for new initiatives.</li>
+                          <li>Built a more resilient, inclusive UX culture where knowledge is shared rather than siloed.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -532,8 +722,8 @@
               <h2 class="section-title">From pixels &amp; code to UX leadership</h2>
               <p class="section-subtitle">
                 My path wasn't a straight line into UX—and that's my superpower. Starting in game art
-                and hands-on app development taught me how visual craft, engineering constraints, and
-                playful human behaviour fit together.
+                and hands-on app development taught me how <strong>visual craft, engineering constraints, and
+                playful human behaviour</strong> fit together.
               </p>
             </div>
 
@@ -561,6 +751,7 @@
                   <ul>
                     <li><em>Sea of Thieves</em> (Xbox, PC &amp; PlayStation)</li>
                     <li><em>Kinect Sports</em>, <em>Banjo-Kazooie: Nuts &amp; Bolts</em>, <em>Viva Piñata</em></li>
+                    <li><em>SpongeBob's Surf and Skate Roadtrip</em>, <em>Kumo Lumo</em></li>
                     <li>19+ Nosy Crow children's apps (<em>Fairytale Play Theatre</em>, <em>My Brother is a Superhero</em>, <em>Don't Wake Up Tiger!</em>, and more)</li>
                   </ul>
                 </div>
@@ -571,71 +762,116 @@
           <div class="journey-list">
             <article class="journey-step journey-step--1 reveal">
               <span class="journey-step__node" aria-hidden="true"></span>
-              <div class="journey-step__header">
-                <h3 class="journey-step__title">1. Console Games Art</h3>
-                <span class="journey-step__org">Rare Ltd · 6 years</span>
+              <div class="journey-step__card">
+                <div class="journey-step__header">
+                  <h3 class="journey-step__title">1. Console Games Art</h3>
+                  <span class="journey-step__org">Rare Ltd &amp; Blitz Games</span>
+                </div>
+                <p class="journey-step__desc">
+                  Cut my teeth in 3D/2D game art and UI foundations at Rare on iconic, playful console
+                  titles including <strong><em>Viva Piñata</em></strong> (BAFTA nominated), <strong><em>Banjo-Kazooie: Nuts &amp; Bolts</em></strong>,
+                  and <strong><em>Kinect Sports</em></strong> (BAFTA Family Award winner), before joining Blitz Games
+                  to work on <strong><em>SpongeBob's Surf and Skate Roadtrip</em></strong> and <strong><em>Kumo Lumo</em></strong>.
+                </p>
+                <div class="journey-gallery journey-gallery--4" aria-label="Console games art examples">
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-viva-pinata.webp" data-lightbox-caption="Viva Piñata (Rare Ltd) — 3D environment and character art">
+                    <img src="images/work/journey-viva-pinata.webp" alt="Viva Piñata garden scene" loading="lazy" />
+                  </button>
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-banjo.webp" data-lightbox-caption="Banjo-Kazooie: Nuts & Bolts (Rare Ltd) — Character art">
+                    <img src="images/work/journey-banjo.webp" alt="Banjo-Kazooie: Nuts & Bolts characters" loading="lazy" />
+                  </button>
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-kinect-sports.webp" data-lightbox-caption="Kinect Sports (Rare Ltd) — UI & character selection screen">
+                    <img src="images/work/journey-kinect-sports.webp" alt="Kinect Sports mascot selection UI" loading="lazy" />
+                  </button>
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-spongebob.webp" data-lightbox-caption="SpongeBob's Surf and Skate Roadtrip (Blitz Games) — Main menu UI">
+                    <img src="images/work/journey-spongebob.webp" alt="SpongeBob's Surf and Skate Roadtrip main menu UI" loading="lazy" />
+                  </button>
+                </div>
+                <p class="journey-step__takeaway">
+                  <span>What it gave me</span>
+                  A deep respect for visual storytelling, tactile delight, and shipping joyful worlds at AAA quality.
+                </p>
               </div>
-              <p class="journey-step__desc">
-                Cut my teeth in 3D/2D game art and UI foundations on iconic, playful console titles
-                including <em>Viva Piñata</em> (BAFTA nominated), <em>Banjo-Kazooie: Nuts &amp; Bolts</em>,
-                and <em>Kinect Sports</em> (BAFTA Family Award winner).
-              </p>
-              <p class="journey-step__takeaway">
-                <span>What it gave me</span>
-                A deep respect for visual storytelling, tactile delight, and shipping joyful worlds at AAA quality.
-              </p>
             </article>
 
             <article class="journey-step journey-step--2 reveal">
               <span class="journey-step__node" aria-hidden="true"></span>
-              <div class="journey-step__header">
-                <h3 class="journey-step__title">2. Playful Apps — Art, Tech &amp; Design</h3>
-                <span class="journey-step__org">Nosy Crow · 6 years</span>
+              <div class="journey-step__card">
+                <div class="journey-step__header">
+                  <h3 class="journey-step__title">2. Playful Apps — Art, Tech &amp; Design</h3>
+                  <span class="journey-step__org">Nosy Crow · 6 years</span>
+                </div>
+                <p class="journey-step__desc">
+                  Joined a small, agile team creating 19+ award-winning interactive children's apps
+                  (<strong><em>Fairytale Play Theatre</em></strong>, <strong><em>My Brother is a Superhero</em></strong>,
+                  <strong><em>Don't Wake Up Tiger!</em></strong>)—wearing UI/UX, technical art, and C#/Unity programming
+                  hats end-to-end.
+                </p>
+                <div class="journey-gallery" aria-label="Nosy Crow family app examples">
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-play-theatre.webp" data-lightbox-caption="Fairytale Play Theatre (Nosy Crow) — Creative storytelling & play app for young children">
+                    <img src="images/work/journey-play-theatre.webp" alt="Fairytale Play Theatre app interface" loading="lazy" />
+                  </button>
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-jack.webp" data-lightbox-caption="Jack and the Beanstalk (Nosy Crow) — Interactive storybook app">
+                    <img src="images/work/journey-jack.webp" alt="Jack and the Beanstalk interactive app scene" loading="lazy" />
+                  </button>
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-frog.webp" data-lightbox-caption="Nosy Crow Apps — Playful 2D art and touch interaction design">
+                    <img src="images/work/journey-frog.webp" alt="Playful frog illustration from Nosy Crow app" loading="lazy" />
+                  </button>
+                </div>
+                <p class="journey-step__takeaway">
+                  <span>What it gave me</span>
+                  When your audience is young children and families, clarity, trust, and age-appropriate safety aren't optional. I learned to design effortless mobile touch interactions and creative play while speaking fluently with engineers.
+                </p>
               </div>
-              <p class="journey-step__desc">
-                Joined a small, agile team creating 19+ award-winning interactive children's apps
-                (<em>Fairytale Play Theatre</em>, <em>My Brother is a Superhero</em>,
-                <em>Don't Wake Up Tiger!</em>)—wearing UI/UX, technical art, and C#/Unity programming
-                hats end-to-end.
-              </p>
-              <p class="journey-step__takeaway">
-                <span>What it gave me</span>
-                When your audience is young children and families, clarity isn't optional. I learned to design effortless, joyful interactions and speak fluently with engineers.
-              </p>
             </article>
 
             <article class="journey-step journey-step--3 reveal">
               <span class="journey-step__node" aria-hidden="true"></span>
-              <div class="journey-step__header">
-                <h3 class="journey-step__title">3. Live-Service UX/UI &amp; Systems</h3>
-                <span class="journey-step__org">Rare Ltd · Sea of Thieves</span>
+              <div class="journey-step__card">
+                <div class="journey-step__header">
+                  <h3 class="journey-step__title">3. Live-Service UX/UI &amp; Systems</h3>
+                  <span class="journey-step__org">Rare Ltd · Sea of Thieves</span>
+                </div>
+                <p class="journey-step__desc">
+                  Returned to Rare to lead core UI/UX on <strong><em>Sea of Thieves</em></strong>—migrating the team to
+                  Figma, building the studio's design system, automating manual pipelines, and driving
+                  major live-service systems from Front-End redesigns to Seasons and Accessibility.
+                </p>
+                <div class="journey-gallery" aria-label="Sea of Thieves UX/UI system examples">
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-season-pass.webp" data-lightbox-caption="Sea of Thieves — Seasons progression & reward track UI">
+                    <img src="images/work/journey-season-pass.webp" alt="Sea of Thieves Season 21 progression UI" loading="lazy" />
+                  </button>
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-accessibility.webp" data-lightbox-caption="Sea of Thieves — Early-trigger Accessibility & Quality of Life settings modal">
+                    <img src="images/work/journey-accessibility.webp" alt="Sea of Thieves Accessibility settings modal" loading="lazy" />
+                  </button>
+                  <button type="button" class="journey-thumb" data-lightbox-src="images/work/journey-season-rewards.webp" data-lightbox-caption="Sea of Thieves — Seasonal reward claiming and live-service progression">
+                    <img src="images/work/journey-season-rewards.webp" alt="Sea of Thieves seasonal reward showcase UI" loading="lazy" />
+                  </button>
+                </div>
+                <p class="journey-step__takeaway">
+                  <span>What it gave me</span>
+                  Systems thinking at live-service scale—designing workflows and tools that empower entire cross-discipline teams.
+                </p>
               </div>
-              <p class="journey-step__desc">
-                Returned to Rare to lead core UI/UX on <em>Sea of Thieves</em>—migrating the team to
-                Figma, building the studio's design system, automating manual pipelines, and driving
-                major live-service systems from Front-End redesigns to Seasons and Accessibility.
-              </p>
-              <p class="journey-step__takeaway">
-                <span>What it gave me</span>
-                Systems thinking at live-service scale—designing workflows and tools that empower entire cross-discipline teams.
-              </p>
             </article>
 
             <article class="journey-step journey-step--4 reveal">
               <span class="journey-step__node" aria-hidden="true"></span>
-              <div class="journey-step__header">
-                <h3 class="journey-step__title">4. UX Design Leadership &amp; Direction</h3>
-                <span class="journey-step__org">Rare Ltd · Associate UX Director</span>
+              <div class="journey-step__card">
+                <div class="journey-step__header">
+                  <h3 class="journey-step__title">4. UX Design Leadership &amp; Direction</h3>
+                  <span class="journey-step__org">Rare Ltd · Associate UX Director</span>
+                </div>
+                <p class="journey-step__desc">
+                  Expanded from single-title execution to operating on a 6–12 month strategic horizon
+                  across both live-service and early pre-production—mentoring designers, embedding
+                  external co-dev partners, and aligning UX strategy directly with studio leadership.
+                </p>
+                <p class="journey-step__takeaway">
+                  <span>What it gave me</span>
+                  Multiplying impact through people, cross-discipline alignment, and keeping player joy at the heart of big strategic bets.
+                </p>
               </div>
-              <p class="journey-step__desc">
-                Expanded from single-title execution to operating on a 6–12 month strategic horizon
-                across both live-service and early pre-production—mentoring designers, embedding
-                external co-dev partners, and aligning UX strategy directly with studio leadership.
-              </p>
-              <p class="journey-step__takeaway">
-                <span>What it gave me</span>
-                Multiplying impact through people, calm cross-discipline alignment, and keeping player joy at the heart of big strategic bets.
-              </p>
             </article>
           </div>
         </div>
@@ -649,13 +885,13 @@
           <div>
             <h2 class="contact-card__title">Let's build something joyful.</h2>
             <p class="contact-card__text">
-              Looking for senior UX leadership that blends playful craft, systems rigour, and calm,
+              Looking for senior UX leadership that blends playful craft, systems rigour, and
               empowering cross-team collaboration? I'd love to chat.
             </p>
           </div>
 
           <div class="contact-card__actions">
-            <a class="btn btn--light" href="mailto:axxxj10@gmail.com">
+            <a class="btn btn--light" href="mailto:andjam.james@gmail.com">
               Get in touch
             </a>
             <a
@@ -679,7 +915,22 @@
     </div>
   </footer>
 
-  <script src="scripts/playground.js?v=16" defer></script>
-  <script src="scripts/main.js?v=16" defer></script>
+  <dialog id="image-lightbox" class="lightbox" aria-label="Enlarged image preview">
+    <div class="lightbox__frame">
+      <button type="button" class="lightbox__close" aria-label="Close image preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img class="lightbox__img" src="" alt="" />
+      <p class="lightbox__caption"></p>
+    </div>
+  </dialog>
+
+  <canvas id="escaped-shapes" class="escaped-shapes" aria-hidden="true"></canvas>
+
+  <script src="scripts/playground.js?v=55" defer></script>
+  <script src="scripts/main.js?v=55" defer></script>
 </body>
 </html>

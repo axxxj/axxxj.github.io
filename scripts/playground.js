@@ -8,7 +8,8 @@
 
 (function initPlayground() {
   const canvas = document.getElementById('hero-canvas');
-  const stage = document.getElementById('hero-stage') || document.getElementById('top');
+  const hero = document.getElementById('top');
+  const stage = document.getElementById('hero-stage') || hero;
   const card = document.querySelector('.hero__card');
   const shuffleBtn = document.getElementById('playground-shuffle');
   const playfulTrigger = document.getElementById('playful-trigger');
@@ -57,6 +58,9 @@
     size: 1.0,
     excitement: 1.0,
   };
+
+  let userTunedAmount = false;
+  let userTunedSize = false;
 
   // Mobile device tilt state (gentle gravity/drift from DeviceOrientationEvent)
   const tilt = {
@@ -117,17 +121,6 @@
     let x = rand(radius + 20, Math.max(radius + 40, width - radius - 20));
     let y = rand(radius + 20, Math.max(radius + 40, height - radius - 20));
 
-    if (cardRect && width > 780) {
-      if (index % 3 !== 0) {
-        x = rand(Math.min(cardRect.right + 20, width * 0.58), Math.max(width - radius - 24, width * 0.65));
-      } else if (index % 2 === 0) {
-        x = rand(radius + 20, width - radius - 20);
-        y = Math.random() < 0.5
-          ? rand(radius + 12, Math.max(radius + 20, cardRect.top - 10))
-          : rand(Math.min(height - radius - 12, cardRect.bottom + 10), height - radius - 12);
-      }
-    }
-
     return {
       x,
       y,
@@ -149,7 +142,7 @@
   }
 
   function syncShapeCount(targetCount, animateNew = true) {
-    const clamped = Math.round(clamp(targetCount, 6, 36));
+    const clamped = Math.round(clamp(targetCount, 6, 56));
     settings.amount = clamped;
 
     while (shapes.length < clamped) {
@@ -171,7 +164,7 @@
   }
 
   function applyShapeSize(scaleMultiplier) {
-    settings.size = clamp(scaleMultiplier, 0.6, 1.6);
+    settings.size = clamp(scaleMultiplier, 0.6, 2.0);
     for (const s of shapes) {
       s.radius = s.baseRadius * settings.size;
     }
@@ -192,8 +185,20 @@
     }
   }
 
+  function viewportScaleFactor() {
+    // Smooth 0..1 curve from mobile (375px) up to 4K desktop (2560px+)
+    return clamp((width - 375) / (2560 - 375), 0, 1);
+  }
+
   function defaultAmountForViewport() {
-    return width < 640 ? 12 : width < 1024 ? 17 : 22;
+    const t = viewportScaleFactor();
+    return Math.round(16 + t * 28); // 16 on mobile -> ~28 laptop -> 44 on 4K
+  }
+
+  function defaultSizeForViewport() {
+    const t = viewportScaleFactor();
+    const raw = 1.0 + t * 0.5; // 1.0x on mobile -> ~1.2x laptop -> 1.5x on 4K
+    return Number((Math.round(raw / 0.05) * 0.05).toFixed(2));
   }
 
   function resize() {
@@ -209,15 +214,23 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (shapes.length === 0) {
-      const initialCount = defaultAmountForViewport();
-      settings.amount = initialCount;
-      syncShapeCount(initialCount, false);
+      settings.size = defaultSizeForViewport();
+      settings.amount = defaultAmountForViewport();
+      syncShapeCount(settings.amount, false);
+      applyShapeSize(settings.size);
       syncAllDialUIs();
     } else {
+      if (!userTunedSize) {
+        applyShapeSize(defaultSizeForViewport());
+      }
+      if (!userTunedAmount) {
+        syncShapeCount(defaultAmountForViewport(), false);
+      }
       for (const s of shapes) {
         s.x = clamp(s.x, s.radius + 10, Math.max(s.radius + 10, width - s.radius - 10));
         s.y = clamp(s.y, s.radius + 10, Math.max(s.radius + 10, height - s.radius - 10));
       }
+      syncAllDialUIs();
     }
 
     if (isReducedMotion) {
@@ -382,25 +395,6 @@
           s.vx += (dx / dist) * strength + pointer.vx * 0.018 * exc;
           s.vy += (dy / dist) * strength + pointer.vy * 0.018 * exc;
           s.vAngle += (dx > 0 ? 1 : -1) * strength * 0.0045;
-        }
-      }
-
-      // Soft repulsion from the hero card on desktop
-      if (cardRect && width > 780) {
-        const pad = 16;
-        const clampedX = Math.max(cardRect.left - pad, Math.min(s.x, cardRect.right + pad));
-        const clampedY = Math.max(cardRect.top - pad, Math.min(s.y, cardRect.bottom + pad));
-        const dx = s.x - clampedX;
-        const dy = s.y - clampedY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < s.radius) {
-          if (dist > 0.1) {
-            const push = (s.radius - dist) * 0.038;
-            s.vx += (dx / dist) * push;
-            s.vy += (dy / dist) * push;
-          } else {
-            s.vx += s.x < cardRect.cx ? -0.28 : 0.28;
-          }
         }
       }
 
@@ -572,8 +566,9 @@
     spawnSparks(s.x, s.y, s.color, 9);
   }
 
-  // Pointer Events on Stage
-  stage.addEventListener('pointermove', (e) => {
+  // Pointer Events on Hero (tracks mouse even while moving over the frosted card)
+  const pointerHost = hero || stage;
+  pointerHost.addEventListener('pointermove', (e) => {
     const pos = getPointerPos(e);
     pointer.vx = pos.x - pointer.x;
     pointer.vy = pos.y - pointer.y;
@@ -591,7 +586,7 @@
     }
   });
 
-  stage.addEventListener('pointerleave', () => {
+  pointerHost.addEventListener('pointerleave', () => {
     pointer.active = false;
     pointer.down = false;
     pointer.draggedShape = null;
@@ -649,11 +644,15 @@
 
   // Shuffle action (shared by Shuffle button and "playful" Easter egg)
   function shuffleShapes() {
-    // Randomize dial settings within sensible playful bounds
-    const newAmount = Math.round(rand(10, 32));
-    const newSize = Math.round(rand(0.7, 1.45) / 0.05) * 0.05;
+    // Randomize dial settings around the current viewport's natural scale
+    const baseAmt = defaultAmountForViewport();
+    const baseSize = defaultSizeForViewport();
+    const newAmount = Math.round(clamp(rand(baseAmt * 0.65, baseAmt * 1.35), 8, 52));
+    const newSize = Math.round(clamp(rand(baseSize * 0.78, baseSize * 1.28), 0.65, 1.9) / 0.05) * 0.05;
     const newExcitement = Math.round(rand(0.4, 2.0) / 0.1) * 0.1;
 
+    userTunedAmount = true;
+    userTunedSize = true;
     syncShapeCount(newAmount, false);
     applyShapeSize(Number(newSize.toFixed(2)));
     applyExcitement(Number(newExcitement.toFixed(2)));
@@ -760,8 +759,14 @@
     const stepped = Math.round(clamp(rawVal, min, max) / step) * step;
     const val = Number(stepped.toFixed(2));
 
-    if (key === 'amount') syncShapeCount(val, true);
-    if (key === 'size') applyShapeSize(val);
+    if (key === 'amount') {
+      userTunedAmount = true;
+      syncShapeCount(val, true);
+    }
+    if (key === 'size') {
+      userTunedSize = true;
+      applyShapeSize(val);
+    }
     if (key === 'excitement') applyExcitement(val);
 
     updateDialVisual(controlEl, settings[key]);
@@ -826,7 +831,14 @@
     }, { passive: false });
 
     knob.addEventListener('dblclick', () => {
-      const def = key === 'amount' ? defaultAmountForViewport() : parseFloat(ctrl.dataset.default);
+      let def = parseFloat(ctrl.dataset.default);
+      if (key === 'amount') {
+        userTunedAmount = false;
+        def = defaultAmountForViewport();
+      } else if (key === 'size') {
+        userTunedSize = false;
+        def = defaultSizeForViewport();
+      }
       setDialValue(ctrl, def);
     });
 
@@ -881,8 +893,10 @@
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
+      userTunedAmount = false;
+      userTunedSize = false;
       syncShapeCount(defaultAmountForViewport(), true);
-      applyShapeSize(1.0);
+      applyShapeSize(defaultSizeForViewport());
       applyExcitement(1.0);
       syncAllDialUIs();
     });
@@ -977,5 +991,254 @@
     drawFrame();
   } else {
     tick();
+  }
+
+  // =========================================================================
+  // Escaped Shapes — subtle stray shapes peeking from the margins on scroll
+  // =========================================================================
+  const escapedCanvas = document.getElementById('escaped-shapes');
+  if (escapedCanvas) {
+    const ectx = escapedCanvas.getContext('2d');
+    if (ectx) {
+      let ew = 0;
+      let eh = 0;
+      let edpr = Math.min(window.devicePixelRatio || 1, 2);
+      let guest = null;
+      let guestRaf = null;
+      let nextSpawnAt = 0;
+      let guestPointer = { x: -9999, y: -9999 };
+
+      function resizeEscaped() {
+        ew = window.innerWidth;
+        eh = window.innerHeight;
+        edpr = Math.min(window.devicePixelRatio || 1, 2);
+        escapedCanvas.width = Math.round(ew * edpr);
+        escapedCanvas.height = Math.round(eh * edpr);
+        ectx.setTransform(edpr, 0, 0, edpr, 0, 0);
+      }
+
+      function drawEscapedPath(g) {
+        const r = g.radius;
+        ectx.beginPath();
+        switch (g.type) {
+          case 'circle':
+            ectx.arc(0, 0, r * 0.85, 0, Math.PI * 2);
+            break;
+          case 'roundRect': {
+            const w = r * 1.5;
+            const h = r * 1.12;
+            const cr = r * 0.34;
+            ectx.moveTo(-w / 2 + cr, -h / 2);
+            ectx.arcTo(w / 2, -h / 2, w / 2, h / 2, cr);
+            ectx.arcTo(w / 2, h / 2, -w / 2, h / 2, cr);
+            ectx.arcTo(-w / 2, h / 2, -w / 2, -h / 2, cr);
+            ectx.arcTo(-w / 2, -h / 2, w / 2, -h / 2, cr);
+            ectx.closePath();
+            break;
+          }
+          case 'triangle':
+          case 'pentagon':
+          case 'hexagon': {
+            const sides = g.type === 'triangle' ? 3 : g.type === 'pentagon' ? 5 : 6;
+            const rot = g.type === 'hexagon' ? 0 : -Math.PI / 2;
+            const rad = g.type === 'triangle' ? r : r * 0.92;
+            for (let i = 0; i < sides; i++) {
+              const a = (i * Math.PI * 2) / sides + rot;
+              const px = Math.cos(a) * rad;
+              const py = Math.sin(a) * rad;
+              if (i === 0) ectx.moveTo(px, py);
+              else ectx.lineTo(px, py);
+            }
+            ectx.closePath();
+            break;
+          }
+          case 'star': {
+            for (let i = 0; i < 10; i++) {
+              const rad = i % 2 === 0 ? r : r * 0.48;
+              const a = (i * Math.PI) / 5 - Math.PI / 2;
+              const px = Math.cos(a) * rad;
+              const py = Math.sin(a) * rad;
+              if (i === 0) ectx.moveTo(px, py);
+              else ectx.lineTo(px, py);
+            }
+            ectx.closePath();
+            break;
+          }
+          case 'burst': {
+            for (let i = 0; i < 8; i++) {
+              const a = (i * Math.PI * 2) / 8;
+              ectx.moveTo(Math.cos(a) * r * 0.34, Math.sin(a) * r * 0.34);
+              ectx.lineTo(Math.cos(a) * r * 0.92, Math.sin(a) * r * 0.92);
+            }
+            break;
+          }
+        }
+      }
+
+      function spawnEscapedShape() {
+        const radius = ew < 720 ? rand(16, 23) : rand(22, 32);
+        const onLeft = Math.random() < 0.5;
+        // Hug the left or right edge of the 1320px content container (never lost at 4K corners, never over center prose)
+        const containerW = Math.min(ew - 40, 1320);
+        const leftEdge = (ew - containerW) / 2;
+        const rightEdge = leftEdge + containerW;
+
+        let x;
+        if (ew > 1100) {
+          x = onLeft
+            ? rand(Math.max(radius + 12, leftEdge - 72), leftEdge + 24)
+            : rand(rightEdge - 24, Math.min(ew - radius - 12, rightEdge + 72));
+        } else {
+          x = onLeft ? rand(radius + 10, radius + 36) : rand(ew - radius - 36, ew - radius - 10);
+        }
+        const y = rand(eh * 0.2, eh * 0.8);
+
+        guest = {
+          x,
+          y,
+          vx: rand(-0.22, 0.22),
+          vy: rand(-0.24, 0.24),
+          radius,
+          scale: 0.86,
+          angle: rand(0, Math.PI * 2),
+          vAngle: rand(-0.012, 0.012),
+          type: pick(SHAPE_TYPES),
+          color: pick(PALETTE),
+          strokeWidth: rand(4.2, 5.4),
+          bornAt: performance.now(),
+          duration: rand(6500, 9500),
+          vanishAlpha: 1,
+          skittish: false,
+        };
+      }
+
+      function tickEscaped(now) {
+        if (isReducedMotion) {
+          ectx.clearRect(0, 0, ew, eh);
+          guest = null;
+          guestRaf = null;
+          return;
+        }
+
+        const pastHero = window.scrollY > 360;
+
+        if (!guest) {
+          if (pastHero) {
+            if (!nextSpawnAt) {
+              nextSpawnAt = now + rand(1000, 2200);
+            } else if (now >= nextSpawnAt) {
+              spawnEscapedShape();
+              nextSpawnAt = 0;
+            }
+          } else {
+            nextSpawnAt = 0;
+          }
+          guestRaf = requestAnimationFrame(tickEscaped);
+          return;
+        }
+
+        const elapsed = now - guest.bornAt;
+        const progress = clamp(elapsed / guest.duration, 0, 1);
+
+        // Skittish reaction: dart away from the cursor and fade out
+        const dx = guest.x - guestPointer.x;
+        const dy = guest.y - guestPointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (!guest.skittish && dist < 150) {
+          spookGuest(dx, dy, dist);
+        }
+
+        if (guest.skittish) {
+          guest.x += guest.vx;
+          guest.y += guest.vy;
+          guest.vx *= 0.94;
+          guest.vy *= 0.94;
+          guest.vanishAlpha = Math.max(0, guest.vanishAlpha - 0.055);
+          guest.scale = Math.max(0.7, guest.scale - 0.015);
+        } else {
+          guest.x += guest.vx + Math.cos(elapsed * 0.0018) * 0.14;
+          guest.y += guest.vy + Math.sin(elapsed * 0.0021) * 0.14;
+          guest.scale += (1 - guest.scale) * 0.05;
+        }
+        guest.angle += guest.vAngle;
+
+        ectx.clearRect(0, 0, ew, eh);
+
+        if (progress >= 1 || guest.vanishAlpha <= 0.01 || !pastHero) {
+          guest = null;
+          nextSpawnAt = now + rand(2500, 5500);
+          guestRaf = requestAnimationFrame(tickEscaped);
+          return;
+        }
+
+        const fadeBell = Math.sin(progress * Math.PI);
+        const alpha = Math.min(0.36, fadeBell * 0.45) * guest.vanishAlpha;
+
+        ectx.save();
+        ectx.globalAlpha = alpha;
+        ectx.translate(guest.x, guest.y);
+        ectx.scale(guest.scale, guest.scale);
+        ectx.rotate(guest.angle);
+        ectx.lineWidth = guest.strokeWidth;
+        ectx.lineJoin = 'round';
+        ectx.lineCap = 'round';
+        ectx.strokeStyle = guest.color;
+        drawEscapedPath(guest);
+        if (guest.type !== 'burst') {
+          ectx.fillStyle = `${guest.color}16`;
+          ectx.fill();
+        }
+        ectx.stroke();
+        ectx.restore();
+
+        guestRaf = requestAnimationFrame(tickEscaped);
+      }
+
+      function spookGuest(dx, dy, dist) {
+        if (!guest || guest.skittish) return;
+        guest.skittish = true;
+        const nx = dist > 0.1 ? dx / dist : (guest.x < ew / 2 ? -1 : 1);
+        const ny = dist > 0.1 ? dy / dist : -0.45;
+        guest.vx = nx * rand(4.2, 6.2);
+        guest.vy = ny * rand(3.2, 5.2);
+        guest.vAngle = (nx >= 0 ? 1 : -1) * rand(0.08, 0.14);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse') {
+          guestPointer.x = e.clientX;
+          guestPointer.y = e.clientY;
+        }
+      }, { passive: true });
+
+      // On touch / mobile devices, scrolling spooks a visible stray shape so it darts away
+      const isTouchMobile = window.matchMedia('(hover: none)').matches;
+      if (isTouchMobile) {
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+          const dyScroll = window.scrollY - lastScrollY;
+          lastScrollY = window.scrollY;
+          if (!guest || guest.skittish) return;
+          if (performance.now() - guest.bornAt < 400) return;
+          if (Math.abs(dyScroll) > 10) {
+            const awayX = guest.x < ew / 2 ? -1 : 1;
+            const awayY = dyScroll > 0 ? -0.6 : 0.6;
+            spookGuest(awayX, awayY, Math.hypot(awayX, awayY));
+          }
+        }, { passive: true });
+      }
+
+      window.addEventListener('resize', resizeEscaped);
+      resizeEscaped();
+      if (!isReducedMotion) {
+        guestRaf = requestAnimationFrame(tickEscaped);
+      }
+
+      reducedMotionQuery.addEventListener('change', (e) => {
+        if (!e.matches && !guestRaf) {
+          guestRaf = requestAnimationFrame(tickEscaped);
+        }
+      });
+    }
   }
 })();
